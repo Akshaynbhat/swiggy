@@ -8,6 +8,7 @@ Food for Thought 2.0 entry. Scheduled, batched delivery runs to Hostel Drop Poin
   `model.py` holds the TAM/SAM/SOM and unit-economics assumptions.
 - `prototype/` — single-file web app (`index.html`), live-mode MCP proxy (`proxy.mjs`), demo recording.
 - `research/` — put survey results here.
+- `features/` — feature specs outside the core CampusRun pitch (e.g. `scheduled-pickup.md`).
 
 ## Before submitting (deadline 22 Dec 2026)
 - Replace every ◆ number on slide 1 with your own campus survey data.
