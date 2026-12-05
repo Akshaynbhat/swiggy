@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--o:#FC8019;--od:#E0620A;--ob:#C24E00;--ink:#1C1C22;--g:#5B5B66;--cr:#FFF3E8;--cr2:#FFE4CC;--gr:#12A16B;--rd:#D93A2B;--line:#E9DED3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;color:var(--ink);background:#ddd}
+.slide{width:1920px;height:1080px;background:#fff;position:relative;overflow:hidden;page-break-after:always}
+.hdr{height:118px;padding:16px 32px 0;display:flex;justify-content:space-between;border-bottom:4px solid var(--o);margin:0 0 0 0}
+.hdr h1{font-size:42px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.hdr h1 span{color:var(--o)}
+.hdr p{font-size:19px;color:#333;margin-top:4px;font-weight:400}
+.brand{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.wm{font-size:30px;font-weight:800;color:var(--o);letter-spacing:-.5px;line-height:1}
+.wm b{color:var(--ink);font-weight:800}
+.team{font-size:13px;font-weight:600;border:1.5px dashed var(--o);color:var(--od);padding:3px 10px;border-radius:20px}
+.body{position:absolute;top:122px;left:0;right:0;bottom:62px;padding:10px 26px 6px}
+.nav{position:absolute;bottom:8px;left:12px;right:12px;height:46px;display:flex;gap:6px}
+.nav div{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;letter-spacing:1px;clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%,4% 50%);color:var(--ink);background:var(--cr2)}
+.nav div.on{background:var(--ob);color:#fff}
+.nav .pg{flex:0 0 56px;clip-path:none;background:var(--ink);color:#fff;font-size:30px;font-weight:800;border:none}
+.sec{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sec .ic{width:40px;height:40px;border-radius:50%;background:var(--cr2);display:flex;align-items:center;justify-content:center;flex:none}
+.sec .ic svg{width:24px;height:24px;stroke:var(--od);stroke-width:2.2}
+.sec h2{background:var(--od);color:#fff;font-size:21px;font-weight:800;letter-spacing:.5px;padding:5px 16px;text-transform:uppercase;white-space:nowrap}
+.sec .cap{font-size:12.5px;line-height:1.25;color:#333;font-style:italic}
+.sec .cap b{color:var(--od)}
+.cell{position:absolute}
+.vd{border-left:2.5px dashed #2a2a2a}
+.hd{border-top:2.5px dashed #2a2a2a}
+.card{background:var(--cr);border-radius:10px;padding:10px 12px}
+.ocard{background:var(--ob);color:#fff;border-radius:10px;padding:10px 14px}
+.small{font-size:12px;line-height:1.3;color:#333}
+.tiny{font-size:10.5px;line-height:1.25;color:#555}
+.k{font-weight:800;color:var(--od)}
+.big{font-size:38px;font-weight:800;line-height:1;color:var(--od)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#444}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;background:#fff;border:1.5px solid var(--o);color:var(--od);border-radius:14px;padding:2px 9px}
+.chip svg{width:14px;height:14px;stroke:var(--od)}
+.ph{color:var(--od);font-size:10px;vertical-align:super;font-weight:800}
+.foot{position:absolute;bottom:58px;left:28px;font-size:10px;color:#777}
+.flex{display:flex}.col{flex-direction:column}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.ac{align-items:center}.jb{justify-content:space-between}.f1{flex:1}
+.tile{border-radius:12px;color:#fff;padding:10px 12px;background:linear-gradient(140deg,#C2410C,#D9560B 70%,#E0620A)}
+.tile .n{font-size:40px;font-weight:800;line-height:1}
+.tile .t{font-size:12px;font-weight:500;line-height:1.25;margin-top:4px}
+table{border-collapse:collapse;width:100%}
+td,th{font-size:11.5px;padding:4px 6px;text-align:left;border-bottom:1px solid var(--line);line-height:1.2}
+th{background:var(--od);color:#fff;font-weight:700;font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+.ico svg{width:18px;height:18px;stroke:var(--od);stroke-width:2.2;vertical-align:-3px}
+.wico svg{width:20px;height:20px;stroke:#fff;stroke-width:2.2;vertical-align:-4px}
+svg text{font-family:'Poppins',sans-serif}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:10.5px;font-weight:700}
+.hi{background:#FDE1DD;color:var(--rd)}.md{background:#FFEFD6;color:#B86A00}.lo{background:#DDF4EA;color:var(--gr)}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--od);margin-right:3px}
+.dots i.f{background:var(--od)}
+.arrowbox{clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,6% 50%);padding:8px 22px 8px 26px;color:#fff;font-weight:700;font-size:12px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center}
+</style></head><body>
+
+<!-- ======================= SLIDE 1 ======================= -->
+<div class="slide">
+ <div class="hdr"><div><h1><span>Campus Insight:</span> The Small-Basket Penalty</h1>
+ <p>Campus food demand is already <b>batched by time and place</b> — Swiggy just fulfils it one ₹140 order, one bike trip and one gate walk at a time.</p></div>
+ <div class="brand"><div class="wm">Swiggy <b>CampusRun</b></div><div class="team">TEAM AURA · BNMIT</div></div></div>
+ <div class="body">
+  <!-- TL market -->
+  <div class="cell" style="left:26px;top:10px;width:600px;height:440px">
+   <div class="sec"><div class="ic">{{i:graduation-cap}}</div><h2>The Student Market</h2><div class="cap">A <b>huge, dense, digital</b> cohort that Swiggy has already started to verify &amp; reward.</div></div>
+   <div class="flex g8" style="margin-top:4px">
+    <div class="tile f1"><div class="n">4.50 Cr</div><div class="t">students in Indian higher education (AISHE 2023-24)</div></div>
+    <div class="tile f1"><div class="n">4,800+</div><div class="t">campuses in Swiggy Campus Streaks, 310 cities</div></div>
+    <div class="tile f1"><div class="n">3 L+</div><div class="t">Student Rewards sign-ups in first 3 months</div></div>
+   </div>
+   <div class="flex g8" style="margin-top:8px">
+    <div class="card f1"><div class="lbl">What already works</div>
+     <div class="small" style="margin-top:4px"><span class="ico">{{i:coins}}</span> <b>Affordability:</b> Bolt + ₹99 Store = <span class="k">&gt;25%</span> of food volumes (Q2 FY27)<br>
+     <span class="ico">{{i:users}}</span> <b>Peer effect:</b> Streaks show one student's order triggers the whole group<br>
+     <span class="ico">{{i:moon}}</span> <b>Night demand:</b> mess closes ~9:30 PM; hunger doesn't</div></div>
+    <div class="card" style="width:205px"><div class="lbl">What breaks</div>
+     <svg width="180" height="104" viewBox="0 0 180 104">
+      <rect x="0" y="8" width="180" height="22" rx="4" fill="#FFE4CC"/><rect x="0" y="8" width="137" height="22" rx="4" fill="#E0620A"/><text x="6" y="24" font-size="11" fill="#fff" font-weight="700">76% solo orders &lt; ₹200</text>
+      <rect x="0" y="40" width="180" height="22" rx="4" fill="#FFE4CC"/><rect x="0" y="40" width="56" height="22" rx="4" fill="#E0620A"/><text x="62" y="56" font-size="11" fill="#333" font-weight="700">31% fee load</text>
+      <rect x="0" y="72" width="180" height="22" rx="4" fill="#FFE4CC"/><rect x="0" y="72" width="99" height="22" rx="4" fill="#E0620A"/><text x="104" y="88" font-size="11" fill="#333" font-weight="700">11 min gate</text>
+     </svg></div>
+   </div>
+   <div class="ocard" style="margin-top:8px;display:flex;gap:12px;align-items:center">
+    <div class="wico">{{i:lightbulb}}</div>
+    <div style="font-size:14px;line-height:1.3"><b>KEY INSIGHT:</b> 22 bikes/hour drive to the <u>same hostel gate</u> with <u>₹140 baskets</u>. Students pay for that inefficiency in fees and walking time — so they order less often.</div>
+   </div>
+  </div>
+  <div class="cell vd" style="left:640px;top:6px;height:440px"></div>
+  <!-- TR research -->
+  <div class="cell" style="left:656px;top:10px;width:1212px;height:420px">
+   <div class="sec"><div class="ic">{{i:search}}</div><h2>Primary Research</h2><div class="cap">Survey + interviews + gate observation + concept test across <b>4 hostels</b><span class="ph">◆</span> — each finding shaped one design choice.</div></div>
+   <div class="flex g8" style="margin-bottom:8px">
+    <span class="chip">{{i:receipt}} Survey n=212<span class="ph">◆</span></span><span class="chip">{{i:message-circle}} 18 in-depth interviews</span><span class="chip">{{i:clock}} 3 nights at main gate · 126 handovers logged</span><span class="chip">{{i:target}} Concept test: paper prototype, 40 students</span>
+   </div>
+   <div class="flex g10">
+    <div class="card" style="width:300px;height:338px">
+     <div class="lbl">① Solo order value (n=212)</div>
+     <svg width="276" height="200" viewBox="0 0 276 200" id="hist"></svg>
+     <div class="small"><b class="k">76%</b> of solo orders are under ₹200 → below most free-delivery thresholds. Fees + platform + small-cart charges ≈ <b class="k">31%</b> of item value.</div>
+     <div class="tiny" style="margin-top:3px;color:var(--od);font-weight:700">→ DESIGN: pool baskets into one squad cart</div>
+    </div>
+    <div class="card" style="width:330px;height:338px">
+     <div class="lbl">② Delivery bikes arriving at main gate / hour</div>
+     <svg width="306" height="200" viewBox="0 0 306 200" id="gate"></svg>
+     <div class="small">Peak <b class="k">22 separate trips</b> at 10–11 PM to one gate; students walk + wait <b class="k">11 min</b> avg. 47% of night orders land 9:30 PM–12:30 AM.</div>
+     <div class="tiny" style="margin-top:3px;color:var(--od);font-weight:700">→ DESIGN: scheduled runs to Hostel Drop Points</div>
+    </div>
+    <div class="card" style="width:270px;height:338px">
+     <div class="lbl">③ Group ordering behaviour</div>
+     <svg width="250" height="150" viewBox="0 0 250 150">
+      <g transform="translate(62,72)"><circle r="52" fill="none" stroke="#FFE4CC" stroke-width="20"/><circle r="52" fill="none" stroke="#E0620A" stroke-width="20" stroke-dasharray="241.8 326.7" transform="rotate(-90)"/><text text-anchor="middle" y="8" font-size="22" font-weight="800" fill="#1C1C22">74%</text></g>
+      <text x="132" y="40" font-size="11.5" fill="#333"><tspan x="132">ordered with</tspan><tspan x="132" dy="14">friends last month</tspan></text>
+      <text x="132" y="86" font-size="22" font-weight="800" fill="#E0620A">61%</text><text x="132" y="102" font-size="10.5" fill="#333"><tspan x="132">group orders where</tspan><tspan x="132" dy="13">1 payer chases UPI</tspan></text>
+     </svg>
+     <div class="small">Avg group = <b class="k">3.4 people</b>, coordinated on WhatsApp, typed into one phone. "I paid ₹600, got back ₹410" — Interviewee #7</div>
+     <div class="tiny" style="margin-top:3px;color:var(--od);font-weight:700">→ DESIGN: AI squad cart + auto UPI split</div>
+    </div>
+    <div class="card f1" style="height:338px">
+     <div class="lbl">④ Concept test (n=40)</div>
+     <div style="margin-top:6px">
+      <div class="flex jb small"><span>Would wait ≤30 min for a ₹9 run</span><b class="k">82%</b></div><div style="height:10px;background:#FFE4CC;border-radius:5px"><div style="width:82%;height:100%;background:var(--od);border-radius:5px"></div></div>
+      <div class="flex jb small" style="margin-top:7px"><span>Would order more often</span><b class="k">68%</b></div><div style="height:10px;background:#FFE4CC;border-radius:5px"><div style="width:68%;height:100%;background:var(--od);border-radius:5px"></div></div>
+      <div class="flex jb small" style="margin-top:7px"><span>Prefer pickup at hostel point vs gate</span><b class="k">91%</b></div><div style="height:10px;background:#FFE4CC;border-radius:5px"><div style="width:91%;height:100%;background:var(--od);border-radius:5px"></div></div>
+      <div class="flex jb small" style="margin-top:7px"><span>Want auto bill-split</span><b class="k">77%</b></div><div style="height:10px;background:#FFE4CC;border-radius:5px"><div style="width:77%;height:100%;background:var(--od);border-radius:5px"></div></div>
+     </div>
+     <div class="small" style="margin-top:8px">Top concern: <b>food getting cold</b> (45%) → insulated run bags + ≤25 min batch window.</div><div class="lbl" style="margin-top:8px">Preferred run slot</div><div class="flex g6" style="margin-top:4px"><div class="ocard f1" style="padding:5px 8px;font-size:11px;text-align:center"><b style="font-size:16px">52%</b><br>10:30 PM</div><div class="card f1" style="background:#FFE4CC;padding:5px 8px;font-size:11px;text-align:center"><b style="font-size:16px">31%</b><br>8:30 PM</div><div class="card f1" style="background:#FFE4CC;padding:5px 8px;font-size:11px;text-align:center"><b style="font-size:16px">17%</b><br>12:30 AM</div></div>
+    </div>
+   </div>
+  </div>
+  <div class="cell hd" style="left:26px;right:26px;top:456px"></div>
+  <!-- BL JTBD -->
+  <div class="cell" style="left:26px;top:466px;width:600px;height:400px">
+   <div class="sec"><div class="ic">{{i:target}}</div><h2>Jobs-To-Be-Done</h2><div class="cap">What students <b>hire</b> a late-night order to do.</div></div>
+   <div class="card" style="font-size:14.5px;line-height:1.4;border:2px solid var(--od)">"<b>When</b> it's 10 PM, the mess is shut and we're mid-assignment, <b>I want to</b> get something good for the room without overpaying or walking to the gate, <b>so that</b> the night keeps going."</div>
+   <div class="flex g8" style="margin-top:8px">
+    <div class="card f1"><div class="lbl ico">{{i:utensils}} Functional</div><div class="small" style="margin-top:3px">Eat well after mess hours at ₹100–200; no 1 km gate trek</div></div>
+    <div class="card f1"><div class="lbl ico">{{i:wallet}} Emotional</div><div class="small" style="margin-top:3px">Feel smart with money; zero awkward "bhai, UPI kar de" chasing</div></div>
+    <div class="card f1"><div class="lbl ico">{{i:users}} Social</div><div class="small" style="margin-top:3px">Order as a squad — food is the ritual of hostel life</div></div>
+   </div>
+   <div class="lbl" style="margin-top:10px">Competing "hires" today</div>
+   <div class="flex g6" style="margin-top:4px;flex-wrap:wrap">
+    <span class="chip">Maggi in room</span><span class="chip">Tuck shop / night canteen</span><span class="chip">Solo Swiggy order</span><span class="chip">Skip the meal</span>
+   </div>
+   <div class="tiny" style="margin-top:6px">Win condition: beat the night canteen on <b>variety</b>, beat solo ordering on <b>price</b>, beat both on <b>social ease</b>.</div>
+  </div>
+  <div class="cell vd" style="left:640px;top:466px;height:400px"></div>
+  <!-- BM 5 Whys -->
+  <div class="cell" style="left:656px;top:466px;width:560px;height:400px">
+   <div class="sec"><div class="ic">{{i:layers}}</div><h2>5-Whys Root Cause</h2><div class="cap">From symptom to the <b>structural</b> fix.</div></div>
+   <div class="flex col g6">
+    <div class="flex ac g8"><div class="arrowbox" style="background:#FFB27A;width:120px;color:#5a2500">WHY 1</div><div class="small f1">Students order food less often than they crave it → <b>low frequency</b></div></div>
+    <div class="flex ac g8"><div class="arrowbox" style="background:#FF9A52;width:120px;color:#4a1f00">WHY 2</div><div class="small f1">Small baskets feel <b>expensive</b>: fixed fees on a ₹140 order</div></div>
+    <div class="flex ac g8"><div class="arrowbox" style="background:#FC8019;width:120px">WHY 3</div><div class="small f1">Every order is <b>its own trip</b> → cost per order stays high</div></div>
+    <div class="flex ac g8"><div class="arrowbox" style="background:#E0620A;width:120px">WHY 4</div><div class="small f1">No product lets students <b>pool across rooms</b> or wait for a shared slot</div></div>
+    <div class="flex ac g8"><div class="arrowbox" style="background:#C24E00;width:120px">ROOT</div><div class="small f1"><b>Campus demand is dense, fulfilment is individual.</b> Gate rules add a last-200 m gap nobody owns.</div></div>
+   </div>
+   <div class="ocard" style="margin-top:10px;font-size:13px;line-height:1.3"><b>Problem statement:</b> How might Swiggy turn dense, time-clustered campus demand into cheaper, social, doorstep-close delivery — profitably?</div>
+  </div>
+  <div class="cell vd" style="left:1230px;top:466px;height:400px"></div>
+  <!-- BR pain curve -->
+  <div class="cell" style="left:1246px;top:466px;width:622px;height:400px">
+   <div class="sec"><div class="ic">{{i:route}}</div><h2>Journey Pain Curve</h2><div class="cap">Today's group order: <b>two deep troughs</b> — split &amp; gate.</div></div>
+   <svg width="622" height="300" viewBox="0 0 622 300">
+    <defs><linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#12A16B" stop-opacity=".15"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#D93A2B" stop-opacity=".15"/></linearGradient></defs>
+    <rect x="30" y="10" width="580" height="200" fill="url(#pg)" rx="8"/>
+    <line x1="30" y1="110" x2="610" y2="110" stroke="#aaa" stroke-dasharray="4 4"/>
+    <text x="4" y="30" font-size="16">😀</text><text x="4" y="200" font-size="16">😩</text>
+    <path id="curve" d="" fill="none" stroke="#1C1C22" stroke-width="3"/>
+    <path id="curve2" d="" fill="none" stroke="#FC8019" stroke-width="3" stroke-dasharray="7 5"/>
+    <g id="pts"></g>
+    <g transform="translate(40,262)"><line x1="0" y1="0" x2="26" y2="0" stroke="#1C1C22" stroke-width="3"/><text x="32" y="4" font-size="11">Today (solo/manual group order)</text>
+    <line x1="250" y1="0" x2="276" y2="0" stroke="#FC8019" stroke-width="3" stroke-dasharray="7 5"/><text x="282" y="4" font-size="11">With CampusRun</text></g>
+   </svg>
+   <div class="tiny" style="margin-top:-28px">Emotion scores from 18 interviews (−5 to +5), averaged<span class="ph">◆</span></div>
+  </div>
+ </div>
+ <div class="foot">Sources: AISHE 2023-24 (MoE, Jul-26); Swiggy press releases (Student Rewards Aug-25, Campus Streaks Sep-25); Swiggy Q2 FY27 results. ◆ Campus primary research — replace with team's own survey data.</div>
+ <div class="nav"><div class="on">INSIGHT</div><div>OPPORTUNITY</div><div>SOLUTION</div><div>JOURNEY</div><div>IMPACT</div><div>EXECUTION</div><div class="pg">1</div></div>
+</div>
+
+<!-- ======================= SLIDE 2 ======================= -->
+<div class="slide">
+ <div class="hdr"><div><h1><span>Opportunity:</span> Why Campus, Why Swiggy, Why Now</h1>
+ <p>A ₹10,000 Cr serviceable student food wallet where Swiggy already owns verification, community and batching tech.</p></div>
+ <div class="brand"><div class="wm">Swiggy <b>CampusRun</b></div><div class="team">TEAM AURA · BNMIT</div></div></div>
+ <div class="body">
+  <!-- TAM SAM SOM -->
+  <div class="cell" style="left:26px;top:10px;width:640px;height:450px">
+   <div class="sec"><div class="ic">{{i:target}}</div><h2>TAM · SAM · SOM</h2><div class="cap">Bottom-up sizing of the <b>student food wallet</b> (annual GOV).</div></div>
+   <div class="flex g10">
+    <svg width="330" height="370" viewBox="0 0 330 370">
+     <circle cx="165" cy="190" r="160" fill="#FFE4CC"/><circle cx="165" cy="240" r="108" fill="#FFB27A"/><circle cx="165" cy="292" r="56" fill="#E0620A"/>
+     <text x="165" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#C24E00">TAM</text><text x="165" y="100" text-anchor="middle" font-size="30" font-weight="800" fill="#1C1C22">₹54,000 Cr</text>
+     <text x="165" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#5a2500">SAM</text><text x="165" y="196" text-anchor="middle" font-size="26" font-weight="800" fill="#1C1C22">₹10,080 Cr</text>
+     <text x="165" y="284" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">SOM · Y3</text><text x="165" y="308" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">₹780 Cr</text>
+    </svg>
+    <div class="flex col g8 f1">
+     <div class="card"><div class="lbl">TAM · all students</div><div class="small">4.50 Cr students × ₹1,000/mo out-of-mess food spend × 12</div></div>
+     <div class="card"><div class="lbl">SAM · reachable today</div><div class="small">4,800 Streaks campuses × 2,500 resident students = <b>1.2 Cr</b> × ₹700/mo online food × 12</div></div>
+     <div class="card" style="background:var(--od);color:#fff"><div class="lbl" style="color:#fff">SOM · CampusRun Y3</div><div class="small" style="color:#fff">1,000 campuses × 25% adoption = <b>6.25 L users</b> × 4 runs/mo × ₹260 AOV × 12</div></div>
+     <div class="tiny">≈<b>7.7%</b> of SAM. ~40% treated as incremental GOV (<b>₹312 Cr</b>), rest shifts from solo on-demand at lower cost to serve.</div>
+    </div>
+   </div>
+  </div>
+  <div class="cell vd" style="left:680px;top:6px;height:450px"></div>
+  <!-- PESTEL -->
+  <div class="cell" style="left:696px;top:10px;width:560px;height:450px">
+   <div class="sec"><div class="ic">{{i:scale}}</div><h2>PESTEL · Campus Lens</h2><div class="cap">Macro forces <b>favour</b> pooled delivery.</div></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="card"><div class="flex ac g6"><span class="big" style="font-size:26px">P</span><div class="lbl">Political / Policy</div></div><div class="small">Campus security restricts rider entry → <b>gate is a fixed choke point</b>; admin MoUs needed</div></div>
+    <div class="card"><div class="flex ac g6"><span class="big" style="font-size:26px">E</span><div class="lbl">Economic</div></div><div class="small">Tight pocket money; value seeking proven by Bolt/₹99 Store &amp; Toing traction</div></div>
+    <div class="card"><div class="flex ac g6"><span class="big" style="font-size:26px">S</span><div class="lbl">Social</div></div><div class="small">Squad culture, late-night study, peer influence (Campus Streaks referrals)</div></div>
+    <div class="card"><div class="flex ac g6"><span class="big" style="font-size:26px">T</span><div class="lbl">Technological</div></div><div class="small">UPI split rails, route batching, <b>Swiggy MCP</b> agentic ordering in chat</div></div>
+    <div class="card"><div class="flex ac g6"><span class="big" style="font-size:26px">E</span><div class="lbl">Environmental</div></div><div class="small">6 drops / trip ≈ est. <b>60–70% fewer bike-km</b> per order → green campus story</div></div>
+    <div class="card"><div class="flex ac g6"><span class="big" style="font-size:26px">L</span><div class="lbl">Legal</div></div><div class="small">DPDP-Act consent for student IDs; FSSAI tamper-proof seals on batched bags</div></div>
+   </div>
+   <div class="ocard" style="margin-top:8px;font-size:12.5px"><b>Net read:</b> 5 of 6 forces are tailwinds; P &amp; L are solved through campus MoUs and sealed packaging.</div>
+  </div>
+  <div class="cell vd" style="left:1270px;top:6px;height:450px"></div>
+  <!-- SWOT -->
+  <div class="cell" style="left:1286px;top:10px;width:582px;height:450px">
+   <div class="sec"><div class="ic">{{i:shield-check}}</div><h2>SWOT · Swiggy on Campus</h2></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;height:385px">
+    <div class="card" style="border-radius:0;border-top:5px solid var(--gr)"><div class="lbl" style="color:var(--gr)">Strengths</div><div class="small">• Student Rewards ID verification<br>• 4,800-campus Streaks network<br>• Batching &amp; routing engine (Food + Instamart)<br>• Dineout + Scenes for occasions<br>• MCP agent stack live</div></div>
+    <div class="card" style="border-radius:0;border-top:5px solid var(--rd)"><div class="lbl" style="color:var(--rd)">Weaknesses</div><div class="small">• Student discounts are cash-burn, not structural<br>• On-demand model mismatched with gate rules<br>• Low AOV segment, thin margin per order</div></div>
+    <div class="card" style="border-radius:0;border-top:5px solid #2C7BE5"><div class="lbl" style="color:#2C7BE5">Opportunities</div><div class="small">• Night-time demand after mess hours<br>• Turn ₹ discounts into ₹ cost-savings<br>• Capture students early → lifetime users<br>• Extend to PGs, coaching hubs, offices</div></div>
+    <div class="card" style="border-radius:0;border-top:5px solid #B86A00"><div class="lbl" style="color:#B86A00">Threats</div><div class="small">• Rival matches student pricing<br>• Campus bans / gate policy changes<br>• Cheap local tiffin &amp; night canteens<br>• Cannibalising full-fee solo orders</div></div>
+   </div>
+  </div>
+  <div class="cell hd" style="left:26px;right:26px;top:486px"></div>
+  <!-- prioritisation matrix -->
+  <div class="cell" style="left:26px;top:496px;width:640px;height:350px">
+   <div class="sec"><div class="ic">{{i:gauge}}</div><h2>Idea Prioritisation</h2><div class="cap">6 ideas scored on <b>impact × feasibility</b> (team scoring).</div></div>
+   <svg width="640" height="290" viewBox="0 0 640 290" id="matrix"></svg>
+  </div>
+  <div class="cell vd" style="left:680px;top:496px;height:350px"></div>
+  <!-- competitive -->
+  <div class="cell" style="left:696px;top:496px;width:640px;height:350px">
+   <div class="sec"><div class="ic">{{i:store}}</div><h2>Alternatives vs CampusRun</h2><div class="cap">Nobody serves <b>cheap + varied + social + doorstep</b> at once.</div></div>
+   <table id="comp"></table>
+  </div>
+  <div class="cell vd" style="left:1350px;top:496px;height:350px"></div>
+  <!-- right to win / Ansoff -->
+  <div class="cell" style="left:1366px;top:496px;width:502px;height:350px">
+   <div class="sec"><div class="ic">{{i:flag}}</div><h2>Right to Win</h2><div class="cap"><b>Ansoff:</b> market development of the core.</div></div>
+   <div style="display:grid;grid-template-columns:70px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:5px;height:150px">
+    <div></div><div class="lbl" style="text-align:center">Existing product</div><div class="lbl" style="text-align:center">New product</div>
+    <div class="lbl" style="writing-mode:vertical-rl;transform:rotate(180deg);text-align:center">Existing</div>
+    <div class="card small" style="display:flex;align-items:center">Penetration: student discounts (today)</div>
+    <div class="card small" style="display:flex;align-items:center">Product dev: Toing, Bolt</div>
+    <div class="lbl" style="writing-mode:vertical-rl;transform:rotate(180deg);text-align:center">Campus</div>
+    <div class="ocard small" style="color:#fff;display:flex;align-items:center;font-weight:700">★ CampusRun: core food + new fulfilment model for campus</div>
+    <div class="card small" style="display:flex;align-items:center">Diversification: fest ticketing (H3 via Scenes)</div>
+   </div>
+   <div class="flex col g6" style="margin-top:8px">
+    <div class="small"><span class="ico">{{i:shield-check}}</span> <b>Verify</b> — Student Rewards ID already gates eligibility</div>
+    <div class="small"><span class="ico">{{i:users}}</span> <b>Community</b> — Streaks proves campus-level collective targets work</div>
+    <div class="small"><span class="ico">{{i:route}}</span> <b>Batching</b> — multi-pickup routing exists; we add a fixed drop point</div>
+    <div class="small"><span class="ico">{{i:bot}}</span> <b>Agentic</b> — 60+ MCP tools (Food, Instamart, Dineout, Scenes) let an AI build squad carts</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">TAM/SAM/SOM spend inputs are team assumptions (to be validated in pilot). Sources: AISHE 2023-24; Swiggy Q2 FY27 shareholder results; Swiggy Builders Club docs.</div>
+ <div class="nav"><div>INSIGHT</div><div class="on">OPPORTUNITY</div><div>SOLUTION</div><div>JOURNEY</div><div>IMPACT</div><div>EXECUTION</div><div class="pg">2</div></div>
+</div>
+
+<!-- ======================= SLIDE 3 ======================= -->
+<div class="slide">
+ <div class="hdr"><div><h1><span>Solution:</span> Swiggy CampusRun — One Run, Whole Hostel</h1>
+ <p>Scheduled, batched delivery runs to Hostel Drop Points, filled by AI-built squad carts that split the bill automatically.</p></div>
+ <div class="brand"><div class="wm">Swiggy <b>CampusRun</b></div><div class="team">TEAM AURA · BNMIT</div></div></div>
+ <div class="body">
+  <!-- 4 pillars -->
+  <div class="cell" style="left:26px;top:10px;width:1060px;height:300px">
+   <div class="sec"><div class="ic">{{i:package-check}}</div><h2>Four Building Blocks</h2><div class="cap">Each block answers one research finding — <b>price, place, people, occasion</b>.</div></div>
+   <div class="flex g10">
+    <div class="f1" style="border:2px solid var(--od);border-radius:12px;overflow:hidden"><div style="background:var(--od);color:#fff;padding:8px 12px" class="wico"><b style="font-size:16px">{{i:map-pin}} 01 · DROP POINTS</b></div><div style="padding:8px 12px" class="small"><b>Hostel Drop Points</b> agreed with campus admin (hostel lobby/canteen kiosk). OTP shelf handover — no gate trek.<div class="tiny" style="margin-top:6px;color:var(--od);font-weight:700">Solves: 11-min gate walk</div></div></div>
+    <div class="f1" style="border:2px solid var(--od);border-radius:12px;overflow:hidden"><div style="background:var(--od);color:#fff;padding:8px 12px" class="wico"><b style="font-size:16px">{{i:calendar-clock}} 02 · RUNS</b></div><div style="padding:8px 12px" class="small"><b>Scheduled runs</b> (1:30 PM · 8:30 · 10:30 · 12:30 AM). Cut-off 20 min before; 1 rider, 2–3 cluster kitchens, 6+ drops.<div class="tiny" style="margin-top:6px;color:var(--od);font-weight:700">Solves: one bike per ₹140 order</div></div></div>
+    <div class="f1" style="border:2px solid var(--od);border-radius:12px;overflow:hidden"><div style="background:var(--od);color:#fff;padding:8px 12px" class="wico"><b style="font-size:16px">{{i:bot}} 03 · SQUAD AI</b></div><div style="padding:8px 12px" class="small"><b>Squad Cart agent</b>: friends type "2 maggi, 1 cold coffee" in chat → agent maps to menu via MCP, auto-splits &amp; sends UPI requests.<div class="tiny" style="margin-top:6px;color:var(--od);font-weight:700">Solves: payer chasing splits</div></div></div>
+    <div class="f1" style="border:2px solid var(--od);border-radius:12px;overflow:hidden"><div style="background:var(--od);color:#fff;padding:8px 12px" class="wico"><b style="font-size:16px">{{i:party-popper}} 04 · TREAT MODE</b></div><div style="padding:8px 12px" class="small"><b>Occasions</b>: birthday / results-day squads book a Dineout table with the same split engine &amp; student deal.<div class="tiny" style="margin-top:6px;color:var(--od);font-weight:700">Solves: group outings, Dineout reach</div></div></div>
+   </div>
+   <div class="flex g10 ac" style="margin-top:10px">
+    <div class="lbl" style="width:150px">RUN FILL PRICING</div>
+    <div class="arrowbox" style="background:#FFB27A;color:#5a2500;flex:1">0–9 orders · solo fee</div>
+    <div class="arrowbox" style="background:#FC8019;flex:1;color:#3a1800">10–19 orders · ₹15</div>
+    <div class="arrowbox" style="background:#E0620A;flex:1">20–29 orders · ₹9</div>
+    <div class="arrowbox" style="background:#C24E00;flex:1">30+ orders · ₹0 delivery</div>
+    <div class="small" style="width:210px">Live "run meter" turns the hostel into one <b>collective target</b> — Streaks mechanics, made structural.</div>
+   </div>
+  </div>
+  <div class="cell vd" style="left:1100px;top:6px;height:300px"></div>
+  <!-- VPC -->
+  <div class="cell" style="left:1116px;top:10px;width:752px;height:300px">
+   <div class="sec"><div class="ic">{{i:handshake}}</div><h2>Value Proposition Canvas</h2></div>
+   <div class="flex g10 ac">
+    <div style="width:350px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+     <div class="card small" style="grid-column:1/3"><b class="k">Products:</b> Runs · Drop Points · Squad AI cart · Treat Mode</div>
+     <div class="card small"><b class="k">Pain relievers:</b> ₹0–15 fee, no gate walk, auto split, sealed insulated bags</div>
+     <div class="card small"><b class="k">Gain creators:</b> run meter, squad streaks, DineCash for Run Captains</div>
+    </div>
+    <svg width="40" height="60" viewBox="0 0 40 60"><path d="M4 30h28M22 18l12 12-12 12" stroke="#E0620A" stroke-width="4" fill="none"/></svg>
+    <div style="width:330px;height:230px;border-radius:50%;background:var(--cr2);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 34px;text-align:center" class="small">
+     <div><b class="k">Jobs:</b> eat well late, order with friends</div>
+     <div style="margin-top:6px"><b class="k">Pains:</b> 31% fee load, 11-min gate, UPI chasing, cold food</div>
+     <div style="margin-top:6px"><b class="k">Gains:</b> save money, variety, zero coordination effort</div>
+     <div class="lbl" style="margin-top:8px">Student profile</div>
+    </div>
+   </div>
+  </div>
+  <div class="cell hd" style="left:26px;right:26px;top:316px"></div>
+  <!-- swimlane -->
+  <div class="cell" style="left:26px;top:326px;width:1200px;height:500px">
+   <div class="sec"><div class="ic">{{i:route}}</div><h2>User Journey · Swimlane</h2><div class="cap">How <b>students, restaurants, riders and Swiggy ops</b> each interact — and win.</div></div>
+   <table id="swim" style="table-layout:fixed"></table>
+  </div>
+  <div class="cell vd" style="left:1240px;top:326px;height:500px"></div>
+  <!-- MCP architecture -->
+  <div class="cell" style="left:1256px;top:326px;width:612px;height:500px">
+   <div class="sec"><div class="ic">{{i:cpu}}</div><h2>Built on Swiggy MCP</h2><div class="cap">Prototype calls <b>live tool names</b> from Food &amp; Dineout servers.</div></div>
+   <svg width="612" height="440" viewBox="0 0 612 440" id="arch"></svg>
+  </div>
+ </div>
+ <div class="foot">MCP tool names per Swiggy Builders Club reference (mcp.swiggy.com/builders/docs). Run slots, fees and thresholds are pilot parameters.</div>
+ <div class="nav"><div>INSIGHT</div><div>OPPORTUNITY</div><div class="on">SOLUTION</div><div class="on">JOURNEY</div><div>IMPACT</div><div>EXECUTION</div><div class="pg">3</div></div>
+</div>
+
+<!-- ======================= SLIDE 4 ======================= -->
+<div class="slide">
+ <div class="hdr"><div><h1><span>Business Impact:</span> Discounts Become Structural Savings</h1>
+ <p>Batching cuts cost-to-serve by ~54%; Swiggy funds a ₹9 fee from savings, not burn — and wins frequency, retention and night-time GOV.</p></div>
+ <div class="brand"><div class="wm">Swiggy <b>CampusRun</b></div><div class="team">TEAM AURA · BNMIT</div></div></div>
+ <div class="body">
+  <div class="cell" style="left:26px;top:10px;width:620px;height:470px">
+   <div class="sec"><div class="ic">{{i:indian-rupee}}</div><h2>Unit Economics</h2><div class="cap">Last-mile cost per order, <b>on-demand vs run</b>.</div></div>
+   <svg width="620" height="250" viewBox="0 0 620 250" id="wf"></svg>
+   <div class="flex g8" style="margin-top:4px">
+    <div class="card f1"><div class="lbl">Per-order P&amp;L (₹260 AOV)</div><table style="margin-top:3px">
+     <tr><th></th><th>Solo</th><th>Run</th></tr>
+     <tr><td>Commission 20%</td><td>52</td><td>52</td></tr><tr><td>Delivery fee</td><td>30</td><td>9</td></tr><tr><td>Platform fee (ex-GST)</td><td>15</td><td>15</td></tr><tr><td>Last-mile cost</td><td>−57</td><td>−26</td></tr>
+     <tr><td><b>Contribution</b></td><td><b>40</b></td><td><b class="k">50</b></td></tr></table></div>
+    <div class="card" style="width:220px"><div class="lbl">Orders per trip sensitivity</div><svg width="196" height="114" viewBox="0 0 196 114" id="sens"></svg><div class="tiny">Break-even ≥ <b>4.3 drops/trip</b></div></div>
+   </div>
+  </div>
+  <div class="cell vd" style="left:660px;top:6px;height:470px"></div>
+  <div class="cell" style="left:676px;top:10px;width:600px;height:470px">
+   <div class="sec"><div class="ic">{{i:trending-up}}</div><h2>3-Year Scale-Up</h2><div class="cap">Campuses live, GOV &amp; contribution (₹ Cr).</div></div>
+   <svg width="600" height="270" viewBox="0 0 600 270" id="ramp"></svg>
+   <table style="margin-top:4px"><tr><th>Year</th><th>Campuses</th><th>Users</th><th>Run orders</th><th>GOV</th><th>Incr. GOV</th><th>Contribution</th></tr>
+    <tr><td>Y1</td><td>30</td><td>11 K</td><td>0.5 M</td><td>₹14 Cr</td><td>₹6 Cr</td><td>₹3 Cr</td></tr>
+    <tr><td>Y2</td><td>300</td><td>1.5 L</td><td>7.2 M</td><td>₹187 Cr</td><td>₹75 Cr</td><td>₹36 Cr</td></tr>
+    <tr><td><b>Y3</b></td><td><b>1,000</b></td><td><b>6.25 L</b></td><td><b>30 M</b></td><td><b class="k">₹780 Cr</b></td><td><b>₹312 Cr</b></td><td><b class="k">₹150 Cr</b></td></tr></table>
+  </div>
+  <div class="cell vd" style="left:1290px;top:6px;height:470px"></div>
+  <div class="cell" style="left:1306px;top:10px;width:562px;height:470px">
+   <div class="sec"><div class="ic">{{i:scale}}</div><h2>Who Wins What</h2><div class="cap">Value for <b>every side</b> of the marketplace.</div></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="card"><div class="lbl ico">{{i:graduation-cap}} Students</div><div class="big" style="font-size:30px">−₹21</div><div class="small">fee per order, plus 11 min saved &amp; no split-chasing. ~₹500/sem saved</div></div>
+    <div class="card"><div class="lbl ico">{{i:chef-hat}} Restaurants</div><div class="big" style="font-size:30px">+18%</div><div class="small">night orders in pilot target; predictable batch prep tickets per run</div></div>
+    <div class="card"><div class="lbl ico">{{i:bike}} Delivery partners</div><div class="big" style="font-size:30px">~2×</div><div class="small">drops per hour (est.); one short campus loop, zero gate-wait dead time</div></div>
+    <div class="card"><div class="lbl ico">{{i:building-2}} Swiggy</div><div class="big" style="font-size:30px">−54%</div><div class="small">last-mile cost/order; +freq; students hooked early → lifetime users</div></div>
+   </div>
+   <div class="ocard" style="margin-top:8px;font-size:12.5px"><span class="wico">{{i:leaf}}</span> Est. <b>60–70% fewer bike-km</b> per order → campus sustainability story for admin buy-in.</div>
+  </div>
+  <div class="cell hd" style="left:26px;right:26px;top:486px"></div>
+  <div class="cell" style="left:26px;top:496px;width:620px;height:390px">
+   <div class="sec"><div class="ic">{{i:repeat}}</div><h2>AARRR Funnel · Pilot</h2><div class="cap">Targets per campus (2,500 residents).</div></div>
+   <svg width="620" height="320" viewBox="0 0 620 320" id="funnel"></svg>
+  </div>
+  <div class="cell vd" style="left:660px;top:496px;height:390px"></div>
+  <div class="cell" style="left:676px;top:496px;width:740px;height:390px">
+   <div class="sec"><div class="ic">{{i:sparkles}}</div><h2>North Star Metric Tree</h2><div class="cap">One metric that rises only if <b>students, riders and Swiggy</b> all win.</div></div>
+   <svg width="740" height="320" viewBox="0 0 740 320" id="tree"></svg>
+  </div>
+  <div class="cell vd" style="left:1430px;top:496px;height:390px"></div>
+  <div class="cell" style="left:1446px;top:496px;width:422px;height:390px">
+   <div class="sec"><div class="ic">{{i:shield-check}}</div><h2>Cannibalisation Guard</h2></div>
+   <svg width="422" height="170" viewBox="0 0 422 170">
+    <rect x="10" y="10" width="402" height="40" rx="6" fill="#FFE4CC"/><rect x="10" y="10" width="161" height="40" rx="6" fill="#E0620A"/><text x="20" y="35" font-size="13" fill="#fff" font-weight="700">40% incremental</text><text x="182" y="35" font-size="12.5" fill="#5a2500" font-weight="600">60% shifted from solo orders</text>
+    <text x="10" y="80" font-size="12" fill="#333">Shifted orders still add <tspan font-weight="800" fill="#12A16B">+₹10 contribution</tspan> each</text>
+    <text x="10" y="102" font-size="12" fill="#333">(cheaper to serve even at lower fee).</text>
+    <text x="10" y="132" font-size="12" fill="#333">Runs only within 4 slot windows → peak-hour</text>
+    <text x="10" y="152" font-size="12" fill="#333">solo orders untouched; fee ladder needs ≥10 orders.</text>
+   </svg>
+   <div class="card small"><b class="k">Net effect at Y3:</b> ₹312 Cr incremental GOV + ₹150 Cr contribution vs ~₹40 Cr campus ops &amp; marketing → <b>~₹110 Cr EBITDA-positive</b>.</div>
+  </div>
+ </div>
+ <div class="foot">Last-mile cost ₹57/order from Elara Capital est. (₹55–60, May-26); platform fee ₹17.58 incl. GST (Mar-26) → ₹15 ex-GST. Team estimates: ₹155/run trip, 6 drops/trip, 20% commission, ₹260 AOV, 4 runs/user/mo. Impact % are pilot targets.</div>
+ <div class="nav"><div>INSIGHT</div><div>OPPORTUNITY</div><div>SOLUTION</div><div>JOURNEY</div><div class="on">IMPACT</div><div>EXECUTION</div><div class="pg">4</div></div>
+</div>
+
+<!-- ======================= SLIDE 5 ======================= -->
+<div class="slide">
+ <div class="hdr"><div><h1><span>Execution Plan:</span> Pilot in 8 Weeks, 1,000 Campuses in 24 Months</h1>
+ <p>A ₹18.5 L, three-campus controlled pilot with hard go/no-go gates, then scale through the existing Campus Streaks network.</p></div>
+ <div class="brand"><div class="wm">Swiggy <b>CampusRun</b></div><div class="team">TEAM AURA · BNMIT</div></div></div>
+ <div class="body">
+  <div class="cell" style="left:26px;top:10px;width:1180px;height:300px">
+   <div class="sec"><div class="ic">{{i:rocket}}</div><h2>Three Horizons Roadmap</h2><div class="cap">McKinsey <b>3 Horizons</b>: prove → scale → extend.</div></div>
+   <svg width="1180" height="240" viewBox="0 0 1180 240" id="hz"></svg>
+  </div>
+  <div class="cell vd" style="left:1220px;top:6px;height:300px"></div>
+  <div class="cell" style="left:1236px;top:10px;width:632px;height:300px">
+   <div class="sec"><div class="ic">{{i:flag}}</div><h2>Pilot Design</h2><div class="cap">Controlled A/B: <b>run hostels vs control</b>.</div></div>
+   <div class="flex g8">
+    <div class="card f1"><div class="lbl">3 campus archetypes</div><div class="small" style="margin-top:3px">① Metro residential univ.<br>② Tier-2 engineering college<br>③ Medical college (late shifts)</div></div>
+    <div class="card f1"><div class="lbl">Setup</div><div class="small" style="margin-top:3px">8 weeks · 2 slots → 4 slots<br>6–8 cluster restaurants<br>1 Drop Point / 2 hostels</div></div>
+   </div>
+   <div class="lbl" style="margin-top:8px">Go / No-go gates at week 8</div>
+   <table style="margin-top:3px" id="gates"></table>
+  </div>
+  <div class="cell hd" style="left:26px;right:26px;top:316px"></div>
+  <div class="cell" style="left:26px;top:326px;width:470px;height:500px">
+   <div class="sec"><div class="ic">{{i:coins}}</div><h2>Pilot Cost · ₹18.5 L</h2></div>
+   <svg width="470" height="230" viewBox="0 0 470 230" id="cost"></svg>
+   <div class="lbl" style="margin-top:4px">Dependencies</div>
+   <div class="flex col g6" style="margin-top:4px">
+    <div class="small"><span class="ico">{{i:building-2}}</span> Campus admin MoU for Drop Points</div>
+    <div class="small"><span class="ico">{{i:route}}</span> Slot-based batching in dispatch engine</div>
+    <div class="small"><span class="ico">{{i:split}}</span> UPI collect-request split (payments team)</div>
+    <div class="small"><span class="ico">{{i:shield-check}}</span> Student Rewards verification API</div>
+   </div>
+  </div>
+  <div class="cell vd" style="left:510px;top:326px;height:500px"></div>
+  <div class="cell" style="left:526px;top:326px;width:640px;height:500px">
+   <div class="sec"><div class="ic">{{i:alert-triangle}}</div><h2>Risk Heat Map</h2><div class="cap"><b>Likelihood × impact</b>, with mitigation owners.</div></div>
+   <div class="flex g10">
+    <svg width="250" height="250" viewBox="0 0 250 250" id="heat"></svg>
+    <table id="risks" class="f1"></table>
+   </div>
+  </div>
+  <div class="cell vd" style="left:1180px;top:326px;height:500px"></div>
+  <div class="cell" style="left:1196px;top:326px;width:672px;height:500px">
+   <div class="sec"><div class="ic">{{i:layers}}</div><h2>McKinsey 7S Readiness</h2><div class="cap">What Swiggy must <b>align</b> to run this.</div></div>
+   <div class="flex g10">
+    <svg width="290" height="290" viewBox="0 0 290 290" id="s7"></svg>
+    <div class="flex col g6 f1" id="s7t"></div>
+   </div>
+   <div class="ocard" style="margin-top:6px;font-size:13px;line-height:1.3"><b>The ask:</b> approve a ₹18.5 L, 8-week pilot on 3 campuses. If gates pass, CampusRun becomes Swiggy's structural student play: cheaper to serve, stickier, and social by design.</div>
+  </div>
+ </div>
+ <div class="foot">Costs, gates and timelines are team estimates for a Swiggy-run pilot. Run Captains are paid in DineCash; no new rider category created.</div>
+ <div class="nav"><div>INSIGHT</div><div>OPPORTUNITY</div><div>SOLUTION</div><div>JOURNEY</div><div>IMPACT</div><div class="on">EXECUTION</div><div class="pg">5</div></div>
+</div>
+
+<script>
+const O='#E0620A',OL='#FFE4CC',OM='#FFB27A',INK='#1C1C22';
+const $=id=>document.getElementById(id);
+const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||11}" fill="${o.c||'#333'}" font-weight="${o.w||400}" text-anchor="${o.a||'start'}">${s}</text>`;
+// histogram
+(()=>{const d=[['<100',18],['100-150',34],['150-200',24],['200-300',15],['300+',9]];let s='';const bw=46;d.forEach((v,i)=>{const h=v[1]*4.4,x=12+i*53,y=170-h;s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${i<3?O:OM}"/>`+t(x+bw/2,y-4,v[1]+'%',{a:'middle',w:700,fs:12})+t(x+bw/2,186,'₹'+v[0],{a:'middle',fs:10});});s+=`<line x1="168" y1="10" x2="168" y2="172" stroke="${INK}" stroke-dasharray="4 3"/>`+t(172,22,'free-delivery',{fs:9.5,w:600})+t(172,33,'threshold ~₹199',{fs:9.5,w:600});$('hist').innerHTML=s;})();
+// gate
+(()=>{const d=[['7P',6],['8P',11],['9P',14],['10P',22],['11P',19],['12A',12],['1A',5]];let s='';d.forEach((v,i)=>{const h=v[1]*6.5,x=10+i*42,y=170-h;s+=`<rect x="${x}" y="${y}" width="32" height="${h}" rx="4" fill="${v[1]>=14?O:OM}"/>`+t(x+16,y-4,v[1],{a:'middle',w:700,fs:12})+t(x+16,186,v[0],{a:'middle',fs:10});
+ for(let k=0;k<Math.min(v[1],22);k+=6){}});$('gate').innerHTML=s;})();
+// pain curve
+(()=>{const st=['Crave','Coordinate','Build cart','Pay & split','Wait','Gate walk','Eat'];const a=[3,0,-1,-4,-1,-4,4],b=[3,2,2,2,1,3,4.5];const X=i=>60+i*88,Y=v=>110-v*20;
+ const path=arr=>arr.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');$('curve').setAttribute('d',path(a));$('curve2').setAttribute('d',path(b));let s='';
+ st.forEach((n,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(a[i])}" r="6" fill="${a[i]<-2?'#D93A2B':INK}"/>`+`<circle cx="${X(i)}" cy="${Y(b[i])}" r="5" fill="#FC8019"/>`+t(X(i),232,n,{a:'middle',fs:11,w:600});});
+ s+=t(X(3),Y(-4)+22,'UPI chasing',{a:'middle',c:'#D93A2B',w:700})+t(X(5),Y(-4)+22,'11-min trek',{a:'middle',c:'#D93A2B',w:700});$('pts').innerHTML=s;})();
+// matrix
+(()=>{let s=`<rect x="50" y="5" width="560" height="240" fill="#FFF8F1" stroke="#ddd"/><rect x="330" y="5" width="280" height="120" fill="#FFE4CC"/>`+t(400,22,'PRIORITISE',{a:'middle',w:800,c:O,fs:12})+t(190,22,'Explore later',{a:'middle',fs:11,c:'#888'})+t(190,238,'Avoid',{a:'middle',fs:11,c:'#888'})+t(470,238,'Quick wins',{a:'middle',fs:11,c:'#888'})+
+ `<line x1="50" y1="245" x2="615" y2="245" stroke="${INK}" stroke-width="2"/><line x1="50" y1="245" x2="50" y2="0" stroke="${INK}" stroke-width="2"/>`+t(330,272,'FEASIBILITY (time-to-pilot, cost, campus approval) →',{a:'middle',w:700,fs:11})+`<text x="20" y="125" font-size="11" font-weight="700" transform="rotate(-90 20 125)" text-anchor="middle">IMPACT →</text>`;
+ const I=[['CampusRun',8.4,8.2,40,1],['Mess-swap meal plan',6.6,4.4,20],['Night cloud kitchen',4.6,3.0,18],['Fest catering (Scenes)',3.4,6.6,16],['AI budget planner',4.6,7.6,16],['Campus dark store',7.4,1.8,20]];
+ I.forEach(([n,im,fe,r,b])=>{const x=60+fe*62,y=245-im*24;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${b?O:OM}" fill-opacity="${b?1:.75}" stroke="#fff" stroke-width="2"/>`+t(x,y+(b?4:r+12),n,{a:'middle',fs:b?12:10.5,w:b?800:600,c:b?'#fff':INK});});$('matrix').innerHTML=s;})();
+// comp table
+(()=>{const h=['Option','Price','Variety','Late night','Doorstep','Social'];const r=[['Solo Swiggy order',1,5,4,2,1],['Night canteen / tuck shop',4,1,3,4,2],['Mess / tiffin',5,1,0,3,2],['Maggi in room',5,0,5,5,3],['CampusRun',4,5,5,4,5]];
+ const dots=n=>'<span class="dots">'+[0,1,2,3,4].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')+'</span>';
+ let s='<tr>'+h.map(x=>`<th>${x}</th>`).join('')+'</tr>';r.forEach(row=>{const hl=row[0]=='CampusRun';s+=`<tr style="${hl?'background:#FFE4CC;font-weight:800':''}">`+row.map((c,i)=>`<td style="font-size:12.5px;padding:10px 6px">${i?dots(c):(hl?'★ ':'')+c}</td>`).join('')+'</tr>';});
+ s+=`<tr><td colspan="6" class="tiny" style="border:none;padding-top:8px">Scored 0–5 by team from interviews. CampusRun is the only option ≥4 on all five student needs.</td></tr>`;$('comp').innerHTML=s;})();
+// swimlane
+(()=>{const stg=['1 · Join a run','2 · Build squad cart','3 · Pay & split','4 · Batch & prep','5 · Single trip','6 · Drop-point handover','7 · Rate & reward'];
+ const lanes=[['🎓 Student',['Sees "10:30 PM run · 18/30 joined · ₹9"','Types orders in squad chat; AI fills cart','Gets own UPI request, pays share','—','Live run tracker','Shows OTP at hostel shelf; picks up bag','Squad streak + DineCash']],
+ ['🤖 Squad AI (MCP)',['search_restaurants for run cluster','search_menu → update_food_cart','fetch_food_coupons · apply_food_coupon · place_food_order','—','track_food_order','get_food_delivery_status','Learns squad favourites']],
+ ['👩‍🍳 Restaurant',['Opts into run slots','—','—','One batch ticket per run; 20-min prep window','Hands sealed bags','—','+ night volume, less waste']],
+ ['🛵 Rider',['—','—','—','Assigned run 25 min ahead','2–3 pickups → 1 campus loop','Drops 6–30 bags at shelf, OTP scan','~2× drops/hr']],
+ ['🏢 Swiggy ops',['Opens slots by hostel demand','—','UPI split reconciliation','Dispatch batching','Route + temp checks','Run Captain verifies','Fill-rate dashboard']]];
+ let s='<tr><th style="width:120px">Actor</th>'+stg.map(x=>`<th>${x}</th>`).join('')+'</tr>';
+ lanes.forEach((l,j)=>{s+=`<tr style="background:${j==1?'#FFF3E8':'#fff'}"><td style="font-weight:800;font-size:12px">${l[0]}</td>`+l[1].map(c=>`<td style="font-size:11px;height:78px;vertical-align:top;${c=='—'?'color:#bbb;text-align:center':''}${j==1&&c!='—'?';font-family:monospace;font-size:10.5px;color:#C24E00':''}">${c}</td>`).join('')+'</tr>';});
+ $('swim').innerHTML=s;})();
+// architecture
+(()=>{let s='';const box=(x,y,w,h,f,txt,c='#fff',fs=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${f}"/>`+txt.map((l,i)=>t(x+w/2,y+h/2-(txt.length-1)*8+i*16+4,l,{a:'middle',c,w:i?400:800,fs:i?10.5:fs})).join('');
+ s+=box(10,10,180,70,'#1C1C22',['CampusRun Web App','students · restaurants · ops']);
+ s+=box(216,10,180,70,O,['Squad AI Agent','NL parse → tool plan']);
+ s+=box(422,10,180,70,'#FFB27A',['MCP Client','JSON-RPC · OAuth'],'#5a2500');
+ s+=`<path d="M190 45h22M396 45h22" stroke="${INK}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+ s+=box(10,110,290,200,'#FFF3E8',[''],INK);s+=t(155,132,'FOOD MCP · mcp.swiggy.com/food',{a:'middle',w:800,c:O,fs:12});
+ ['search_restaurants','search_menu · get_restaurant_menu','update_food_cart · get_food_cart','fetch_food_coupons · apply_food_coupon','get_payment_options · place_food_order','check_payment_status · confirm_order','track_food_order · get_food_delivery_status'].forEach((x,i)=>s+=t(24,156+i*21,'▸ '+x,{fs:11,c:INK}));
+ s+=box(312,110,290,130,'#FFF3E8',[''],INK);s+=t(457,132,'DINEOUT MCP · /dineout',{a:'middle',w:800,c:O,fs:12});
+ ['search_restaurants_dineout','get_restaurant_details','get_available_slots · create_cart','book_table · get_booking_status'].forEach((x,i)=>s+=t(326,156+i*21,'▸ '+x,{fs:11,c:INK}));
+ s+=box(312,250,290,60,'#1C1C22',['CampusRun Run Engine (new)','slots · drop points · fill meter · split']);
+ s+=`<path d="M512 80v26M512 80 L155 106" stroke="${INK}" stroke-width="2" fill="none" stroke-dasharray="5 4"/>`;
+ s+=`<rect x="10" y="326" width="592" height="100" rx="10" fill="#fff" stroke="${O}" stroke-width="2" stroke-dasharray="6 4"/>`+t(24,348,'WHY MCP MATTERS',{w:800,c:O,fs:12})+t(24,370,'• Same agent works in the app, WhatsApp-style chat or any AI assistant',{fs:11.5})+t(24,390,'• New logic (slots, drop points, split) sits beside Swiggy, not inside it',{fs:11.5})+t(24,410,'• Production path: Builders Club access → no core-app rebuild for the pilot',{fs:11.5});
+ $('arch').innerHTML='<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1C1C22"/></marker></defs>'+s;})();
+// waterfall
+(()=>{const steps=[['Solo on-demand',57,0,'#1C1C22'],['Batch 6 drops',-22,57,O],['Short campus loop',-6,35,O],['No gate wait',-3,29,O],['Run cost',26,0,'#12A16B']];let s='';const sc=3.4,base=215;
+ steps.forEach(([n,v,from,c],i)=>{const x=20+i*120;let top,h;if(i==0||i==4){h=v*sc;top=base-h}else{top=base-from*sc;h=-v*sc}s+=`<rect x="${x}" y="${top}" width="80" height="${h}" rx="5" fill="${c}"/>`+t(x+40,top-6,(v>0&&i>0&&i<4?'+':'')+(i==0||i==4?'₹'+v:'−₹'+(-v)),{a:'middle',w:800,fs:14,c:i==4?'#12A16B':INK})+t(x+40,234,n,{a:'middle',fs:11,w:600});
+ if(i<4){const nx=from+v;}});s+=`<line x1="10" y1="${base}" x2="610" y2="${base}" stroke="#999"/>`+`<rect x="440" y="10" width="170" height="40" rx="8" fill="#DDF4EA"/>`+t(525,36,'−54% cost to serve',{a:'middle',w:800,fs:14,c:'#12A16B'});$('wf').innerHTML=s;})();
+// sensitivity
+(()=>{const d=[[2,78],[3,52],[4,39],[6,26],[8,19]];let s='';d.forEach(([n,c],i)=>{const h=c*1.08,x=8+i*38;s+=`<rect x="${x}" y="${95-h}" width="28" height="${h}" rx="3" fill="${c<=30?'#12A16B':c<=57?OM:'#D93A2B'}"/>`+t(x+14,92-h,'₹'+c,{a:'middle',fs:10,w:700})+t(x+14,110,n+'/trip',{a:'middle',fs:9.5});});s+=`<line x1="4" y1="${95-57*1.08}" x2="194" y2="${95-57*1.08}" stroke="#1C1C22" stroke-dasharray="3 3"/>`+t(150,95-57*1.08-3,'solo ₹57',{fs:9});$('sens').innerHTML=s;})();
+// ramp
+(()=>{const d=[['Y1',30,14,3],['Y2',300,187,36],['Y3',1000,780,150]];let s='';const base=225;const sc=0.24;
+ d.forEach(([y,c,g,cm],i)=>{const x=70+i*180;const hg=g*sc,hc=cm*sc;s+=`<rect x="${x}" y="${base-hg}" width="60" height="${Math.max(hg,2)}" rx="5" fill="${O}"/>`+`<rect x="${x+64}" y="${base-hc}" width="40" height="${Math.max(hc,2)}" rx="5" fill="#12A16B"/>`+t(x+30,base-hg-6,'₹'+g,{a:'middle',w:800,fs:13})+t(x+84,base-hc-6,'₹'+cm,{a:'middle',w:700,fs:11,c:'#12A16B'})+t(x+52,base+18,y+' · '+c.toLocaleString('en-IN')+' campuses',{a:'middle',w:600,fs:11});});
+ s+=`<line x1="40" y1="${base}" x2="590" y2="${base}" stroke="#999"/>`+`<rect x="40" y="8" width="12" height="12" fill="${O}"/>`+t(58,18,'Run GOV (₹ Cr)',{fs:11})+`<rect x="170" y="8" width="12" height="12" fill="#12A16B"/>`+t(188,18,'Contribution (₹ Cr)',{fs:11})+`<rect x="250" y="40" width="170" height="54" rx="8" fill="#FFF3E8"/>`+t(335,62,'56× GOV in 2 yrs',{a:'middle',w:800,c:O,fs:14})+t(335,82,'via Streaks network',{a:'middle',fs:11});$('ramp').innerHTML=s;})();
+// funnel
+(()=>{const d=[['ACQUISITION','Aware of run meter (posters, Streaks push)','80%',2000],['ACTIVATION','First run order in 14 days','40%',1000],['RETENTION','2+ runs / week by week 8','45%',450],['REFERRAL','Squad invites per creator','2.3',''],['REVENUE','Run orders / user / month','4.0','₹260 AOV']];let s='';
+ d.forEach(([a,b,c,n],i)=>{const w=540-i*70,x=(620-w)/2-60,y=6+i*61;s+=`<path d="M${x} ${y} h${w} l-20 54 h${-(w-40)} z" fill="${['#FFB27A','#FF9A52','#FC8019','#E0620A','#C24E00'][i]}"/>`+t(x+30,y+24,a,{w:800,fs:13,c:i<3?'#3a1800':'#fff'})+t(x+30,y+42,b,{fs:11,c:i<3?'#3a1800':'#fff'})+t(x+w-40,y+34,c,{a:'end',w:800,fs:20,c:i<3?'#3a1800':'#fff'});
+ s+=t(590,y+34,n?(typeof n=='number'?n.toLocaleString('en-IN')+' students':n):'',{a:'end',fs:10.5,w:600});});$('funnel').innerHTML=s;})();
+// tree
+(()=>{let s='';const bx=(x,y,w,h,f,l1,l2,c='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${f}"/>`+t(x+w/2,y+h/2-2,l1,{a:'middle',w:800,fs:12.5,c})+t(x+w/2,y+h/2+14,l2,{a:'middle',fs:10.5,c});
+ s+=bx(10,110,190,80,'#1C1C22','NORTH STAR','Weekly run orders delivered');
+ const L1=[['Runs operated','campuses × slots × days'],['Fill rate','orders ÷ run capacity'],['Drops per trip','target ≥ 6'],['On-time & warm','≤ 25 min, ≥ 4.3★']];
+ const L2=[['Drop Points live / campus','Restaurants per cluster'],['Run-meter visibility','Squad invites / creator'],['Hostel density','Slot cut-off timing'],['Insulated bags','Batch prep SLA']];
+ L1.forEach((v,i)=>{const y=8+i*76;s+=`<path d="M200 150 C 230 150, 230 ${y+30}, 262 ${y+30}" stroke="#999" fill="none" stroke-width="2"/>`+bx(262,y,190,60,O,v[0],v[1]);s+=`<path d="M452 ${y+30} h30" stroke="#999" stroke-width="2"/>`+`<rect x="482" y="${y+4}" width="250" height="52" rx="8" fill="#FFF3E8"/>`+t(494,y+25,'▸ '+L2[i][0],{fs:11,w:600})+t(494,y+44,'▸ '+L2[i][1],{fs:11,w:600});});
+ s+=t(357,312,'OUTPUT METRICS',{a:'middle',w:800,c:O,fs:10})+t(607,312,'INPUT LEVERS',{a:'middle',w:800,c:O,fs:10});$('tree').innerHTML=s;})();
+// horizons
+(()=>{let s='';const H=[['H1 · PROVE','0–3 months',['3 pilot campuses, 2→4 run slots','Drop Points + Run Captains','Squad AI cart in app (MCP)','Gate review at week 8'],'#FFB27A','3 campuses'],
+ ['H2 · SCALE','3–12 months',['30 → 300 campuses via Streaks list','Self-serve campus onboarding kit','Treat Mode on Dineout','Restaurant run-slot tooling'],'#FC8019','300 campuses'],
+ ['H3 · EXTEND','12–24 months',['1,000 campuses · 6.25 L users','Instamart runs (exam-week staples)','Scenes: fest tickets + food combos','PGs, coaching hubs, DeskEats offices'],'#C24E00','1,000 campuses']];
+ s+=`<path d="M20 225 C 300 220, 700 150, 1160 20" stroke="#ddd" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+ H.forEach(([a,b,l,c,m],i)=>{const x=20+i*388;s+=`<rect x="${x}" y="${18+ (2-i)*0}" width="370" height="200" rx="12" fill="#fff" stroke="${c}" stroke-width="3"/><rect x="${x}" y="18" width="370" height="44" rx="12" fill="${c}"/><rect x="${x}" y="46" width="370" height="16" fill="${c}"/>`+t(x+16,46,a,{w:800,fs:17,c:'#fff'})+t(x+354,46,b,{a:'end',w:600,fs:13,c:'#fff'});
+ l.forEach((v,j)=>s+=t(x+18,86+j*27,'● '+v,{fs:13,c:INK}));s+=`<rect x="${x+210}" y="182" width="146" height="26" rx="13" fill="${c}"/>`+t(x+283,200,m,{a:'middle',w:800,fs:12,c:'#fff'});
+ if(i<2)s+=`<path d="M${x+372} 118 h12" stroke="${INK}" stroke-width="3" marker-end="url(#ah2)"/>`;});
+ $('hz').innerHTML='<defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1C1C22"/></marker></defs>'+s;})();
+// gates
+(()=>{const g=[['Run fill rate','≥ 60%'],['Drops per trip','≥ 5'],['Order frequency (vs control)','+25%'],['On-time ≤ 25 min / CSAT','≥ 90% / 4.3★'],['Contribution per run order','≥ solo order']];
+ $('gates').innerHTML='<tr><th>Metric</th><th>Go threshold</th></tr>'+g.map(r=>`<tr><td>${r[0]}</td><td><b class="k">${r[1]}</b></td></tr>`).join('');})();
+// cost
+(()=>{const d=[['DineCash launch incentives',6.0],['Run Captains (DineCash)',2.4],['Drop-point shelves, signage, bags',2.6],['Eng: slots + split (6 wks, 3 FTE)',5.5],['Campus ops & research',2.0]];let s='';
+ d.forEach(([n,v],i)=>{const y=6+i*44,w=v*55;s+=t(0,y+13,n,{fs:11.5,w:600})+`<rect x="0" y="${y+18}" width="${w}" height="16" rx="4" fill="${i==0?O:OM}"/>`+t(w+6,y+31,'₹'+v.toFixed(1)+' L',{fs:11.5,w:800});});$('cost').innerHTML=s;})();
+// heat + risks
+(()=>{const R=[['R1','Campus denies Drop Point',2,3,'Start w/ hostel-run canteens; sustainability pitch'],['R2','Low run fill',3,3,'Fee ladder + Streaks targets; start 2 slots'],['R3','Food cold / soggy',2,2,'Insulated sealed bags; 20-min batch window'],['R4','Cannibalises solo orders',3,2,'Slot windows only; run still +₹10 contribution'],['R5','Unpaid split shares',2,1,'Each pays own UPI before cut-off'],['R6','Rider wait at drop',1,2,'OTP shelf + Run Captain; 5-min SLA']];
+ let s='';const col=(l,i)=>{const v=l*i;return v>=7?'#F4A8A0':v>=4?'#FFD9A8':'#C9EEDC'};for(let l=1;l<=3;l++)for(let i=1;i<=3;i++)s+=`<rect x="${30+(i-1)*72}" y="${160-(l-1)*72}" width="70" height="70" fill="${col(l,i)}" rx="4"/>`;
+ R.forEach(([id,n,l,i],k)=>{const off=R.slice(0,k).filter(r=>r[2]==l&&r[3]==i).length;s+=`<circle cx="${30+(i-1)*72+22+off*26}" cy="${160-(l-1)*72+35}" r="12" fill="#1C1C22"/>`+t(30+(i-1)*72+22+off*26,160-(l-1)*72+39,id,{a:'middle',c:'#fff',w:700,fs:9.5});});
+ s+=t(138,248,'IMPACT →',{a:'middle',w:700,fs:11})+`<text x="14" y="125" font-size="11" font-weight="700" transform="rotate(-90 14 125)" text-anchor="middle">LIKELIHOOD →</text>`;$('heat').innerHTML=s;
+ $('risks').innerHTML='<tr><th>#</th><th>Risk</th><th>Mitigation</th></tr>'+R.map(r=>`<tr><td><b>${r[0]}</b></td><td style="font-size:11px">${r[1]}</td><td style="font-size:10.5px">${r[4]}</td></tr>`).join('');})();
+// 7S
+(()=>{const S=[['Strategy','Structural student play, not discount burn'],['Structure','Campus pod: PM, ops lead, BD, 3 eng'],['Systems','Slot batching, split pay, fill dashboard'],['Shared values','Student-first, cost-to-serve discipline'],['Style','Test-and-learn; weekly gate reviews'],['Staff','Run Captains (students) + city ops'],['Skills','Campus partnerships, dispatch science']];
+ let s='';const cx=145,cy=145;S.forEach((v,i)=>{if(i==3)return;const k=i>3?i-1:i;const a=-Math.PI/2+k*Math.PI/3;const x=cx+105*Math.cos(a),y=cy+105*Math.sin(a);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#ccc" stroke-width="2"/>`;});
+ S.forEach((v,i)=>{let x=cx,y=cy;if(i!=3){const k=i>3?i-1:i;const a=-Math.PI/2+k*Math.PI/3;x=cx+105*Math.cos(a);y=cy+105*Math.sin(a);}const r=i==3?44:36;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${i==3?'#1C1C22':i<3?O:OM}"/>`+t(x,y+4,v[0],{a:'middle',w:700,fs:i==3?11:10.5,c:i<3||i==3?'#fff':'#5a2500'});});
+ $('s7').innerHTML=s;$('s7t').innerHTML=S.map((v,i)=>`<div class="small"><b class="k">${v[0]}:</b> ${v[1]} <span class="pill ${[0,2,5].includes(i)?'md':'lo'}">${[0,2,5].includes(i)?'BUILD':'READY'}</span></div>`).join('');})();
+</script>
+</body></html>
