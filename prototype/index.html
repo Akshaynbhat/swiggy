@@ -115,14 +115,13 @@ svg.map{width:100%;height:150px;background:#F7F3EE;border-radius:14px}
  <div class="phone"><div class="screen">
   <div class="toast" id="toast"></div>
   <div class="sb"><span id="clock">10:08 PM</span><span>5G ▮▮▮ 82%</span></div>
-  <div class="apphd"><div class="loc">📍 Hostel C Drop Point <span class="ver">✓ Student verified</span></div><div class="sub">Demo University · Lobby shelf, Hostel C &amp; D · <b>CampusRun</b></div></div>
+  <div class="apphd"><div class="loc">📍 Hostel C Drop Point <span class="ver">✓ Student verified</span></div><div class="sub">Demo University · Lobby shelf, Hostel C &amp; D · <b>CampusRun</b> · <a href="#" onclick="go('treat');return false" style="color:var(--mu)">Optional: Treat Mode (dining)</a></div></div>
   <div class="content" id="view"></div>
   <div class="tabs">
    <button data-t="runs" class="on" onclick="go('runs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Runs</button>
    <button data-t="squad" onclick="go('squad')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 15c3 0 6 2 6 5"/></svg>Squad</button>
    <button data-t="pay" onclick="go('pay')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Split pay</button>
    <button data-t="track" onclick="go('track')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Track</button>
-   <button data-t="treat" onclick="go('treat')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21l5-14 8 8-13 6zM14 4l1 2M19 4l-2 3M20 9l-2 1"/></svg>Treat</button>
    <button data-t="pickup" onclick="go('pickup')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg>Pickup</button>
   </div>
  </div></div>
@@ -135,7 +134,7 @@ svg.map{width:100%;height:150px;background:#F7F3EE;border-radius:14px}
 
  <!-- MCP CONSOLE -->
  <div class="console">
-  <h2>Swiggy MCP calls <span id="modeTag" style="font-size:10px;background:#3a2410;color:#FFB27A;padding:2px 8px;border-radius:8px">SIMULATED</span></h2>
+  <h2>Swiggy MCP calls · simulated sample data <span id="modeTag" style="font-size:10px;background:#3a2410;color:#FFB27A;padding:2px 8px;border-radius:8px">SIMULATED</span></h2>
   <div class="cap">Every action in the app is a tool call on Swiggy's Food or Dineout MCP server. Simulated mode returns schema-shaped sample data; Live mode sends the same calls through <code>proxy.mjs</code>.</div>
   <div class="livebox" id="livebox">Live mode: run <code>SWIGGY_TOKEN=… node proxy.mjs</code> locally (see README). Calls go to http://localhost:8787 → mcp.swiggy.com.</div>
   <div id="log"></div>
@@ -199,7 +198,7 @@ const SIM={
 /* ---------------- STATE ---------------- */
 const MEMBERS=[{n:'You',c:'#FC8019'},{n:'Aarav',c:'#7B61FF'},{n:'Meera',c:'#0E8A5B'},{n:'Kabir',c:'#2C7BE5'}];
 let state;
-function fresh(){return{tab:'runs',pu:{rest:'cb',items:{},slot:null,order:null},run:{slot:'10:30 PM',filled:18,cap:30,left:14*60},rests:[],chat:[{w:'Aarav',t:'bhai mess band ho gaya 😭 run mangwaye?'},{w:'Meera',t:'yes!! 10:30 wala, mujhe 1 cold coffee aur brownie'}],
+function fresh(){return{tab:'runs',pu:{rest:'cb',items:{},slot:null,order:null,mode:'student',orders:[{id:'ORD-PU-1031',rest:'cb',restName:'California Burrito',slot:'1:00 PM',prep:20,prepStart:'12:40 PM',items:[['Chicken burrito',2]],who:'Aarav',total:440,status:'SCHEDULED'}]},run:{slot:'10:30 PM',filled:18,cap:30,left:14*60},rests:[],chat:[{w:'Aarav',t:'bhai mess band ho gaya 😭 run mangwaye?'},{w:'Meera',t:'yes!! 10:30 wala, mujhe 1 cold coffee aur brownie'}],
  cart:[],coupon:null,orderId:null,paid:{},track:-1,booked:null,side:'ops',joined:false,slot:null};}
 const TRACK=[{k:'RUN_LOCKED',t:'Run locked',d:'30 orders · 3 kitchens · 1 rider'},{k:'BATCH_PREP',t:'Kitchens prepping batch tickets',d:'30–40 min prep window, sealed insulated bags'},
  {k:'PICKUP',t:'Rider picking up (3/3 kitchens)',d:'Night Owl → Tandoor Tales → Brew Bros'},{k:'EN_ROUTE',t:'On the campus loop',d:'One trip for Hostels C & D'},
@@ -209,29 +208,49 @@ const fee=()=>state.run.filled>=30?0:state.run.filled>=20?9:state.run.filled>=10
 
 /* ---------------- VIEWS ---------------- */
 
-const PU_RESTS=[{id:'cb',name:'California Burrito',area:'Near Hostel C · 6 min walk',items:[['Burrito bowl',180],['Chicken burrito',220],['Nachos',140]]},{id:'bt',name:'Brew Tales',area:'Campus block B · 4 min walk',items:[['Cold coffee',120],['Veg sandwich',110]]}];
+const PU_RESTS=[{id:'cb',name:'California Burrito',area:'Near Hostel C · 6 min walk',prep:20,items:[['Burrito bowl',180],['Chicken burrito',220],['Nachos',140]]},{id:'bt',name:'Brew Tales',area:'Campus block B · 4 min walk',prep:10,items:[['Cold coffee',120],['Veg sandwich',110]]}];
 const PU_SLOTS=['12:30 PM','1:00 PM','1:30 PM','2:00 PM'];
+function puMin(s){const m=s.match(/(\d+):(\d+) (AM|PM)/);let h=+m[1]%12;if(m[3]=='PM')h+=12;return h*60+(+m[2]);}
+function puFmt(t){t=(t+1440)%1440;let h=Math.floor(t/60),m=t%60,ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap;}
 function puPick(r){state.pu.rest=r;state.pu.items={};state.pu.slot=null;render();}
 function puAdd(i){state.pu.items[i]=(state.pu.items[i]||0)+1;render();}
 function puSlot(s){state.pu.slot=s;render();}
-async function puOrder(){const p=state.pu;const r=PU_RESTS.find(x=>x.id==p.rest);const it=Object.entries(p.items).filter(([,q])=>q);const total=it.reduce((a,[i,q])=>a+q*r.items[i][1],0);const o=await mcp('food','place_food_order',{cartId:'cart_pickup_'+r.id,addressId:'addr_hostelC_droppoint',fulfilment:'PICKUP',pickupSlot:p.slot,items:it.map(([i,q])=>({name:r.items[i][0],qty:q}))});p.order={id:o.orderId,slot:p.slot,rest:r.name,total,status:o.status,qr:o.qr,prep:o.prepStartsAt,ready:o.ready};render();}
-function puReady(){if(state.pu.order){state.pu.order.status='READY';render();}}
-function puNew(){state.pu={rest:state.pu.rest,items:{},slot:null,order:null};render();}
-function puView(){const p=state.pu;const r=PU_RESTS.find(x=>x.id==p.rest);
- const note=`<div class="small" style="margin-top:8px;color:var(--mu)">Simulated for demo. Scheduled pickup is a proposed extension; the current Food MCP place_food_order does not take a pickup slot.</div>`;
- if(p.order){const o=p.order;const steps=[['Order placed',true],['Scheduled · prep starts '+o.prep,true],['Ready for pickup · '+o.ready,o.status=='READY'],['Collected at counter',false]];
-  return `<h3>Pickup pre-order · ${o.rest}</h3><div class="small">Order ${o.id} · pickup at <b>${o.slot}</b> · ₹${o.total}</div>
-  <div style="margin:10px 0">${steps.map(([t,on])=>`<div class="small" style="margin:6px 0;color:${on?'var(--ink)':'var(--mu)'}">${on?'●':'○'} ${t}</div>`).join('')}</div>
-  ${o.status=='READY'?`<div class="ocard" style="text-align:center;padding:14px"><b>Show this QR at the counter</b><div style="font-size:22px;font-weight:800;letter-spacing:3px;margin-top:6px">${o.qr}</div></div>`:`<button class="btn ghost" onclick="puReady()">Simulate: restaurant marks ready</button>`}
-  <button class="btn ghost" style="margin-top:8px" onclick="puNew()">Start a new pre-order</button>${note}`;}
- return `<h3>Schedule a pickup · skip the queue</h3>
- <div class="small" style="margin-bottom:8px">Order ahead, pick a time, collect at the counter without waiting.</div>
+function puMode(m){state.pu.mode=m;render();}
+async function puOrder(){const p=state.pu;const r=PU_RESTS.find(x=>x.id==p.rest);const it=Object.entries(p.items).filter(([,q])=>q);const total=it.reduce((a,[i,q])=>a+q*r.items[i][1],0);
+ const o=await mcp('food','place_food_order',{cartId:'cart_pickup_'+r.id,addressId:'addr_hostelC_droppoint',fulfilment:'PICKUP',pickupSlot:p.slot,items:it.map(([i,q])=>({name:r.items[i][0],qty:q}))});
+ const ord={id:o.orderId,rest:r.id,restName:r.name,slot:p.slot,prep:r.prep,prepStart:puFmt(puMin(p.slot)-r.prep),items:it.map(([i,q])=>[r.items[i][0],q]),who:'You',total,status:'SCHEDULED',qr:o.qr};
+ p.orders.push(ord); p.order=ord.id; render(); toast('Pre-order placed · prep starts '+ord.prepStart);}
+function puNext(id){const o=state.pu.orders.find(x=>x.id==id);if(!o)return;const nx={SCHEDULED:'PREPARING',PREPARING:'READY',READY:'COLLECTED'};if(nx[o.status]){o.status=nx[o.status];if(o.status=='READY')toast('Notification sent to '+o.who+': order ready for pickup');}render();}
+function puNew(){state.pu.items={};state.pu.slot=null;state.pu.order=null;render();}
+function puBanner(){return `<div style="background:var(--or,#FC8019);color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px"><div style="font-weight:900;letter-spacing:.4px">SOLUTION 2 – EXPRESS PICKUP</div><div style="font-style:italic;font-size:13px">Pre-order your food. Skip the queue. Pick it up when it's ready.</div></div>`;}
+function puStatus(o){const steps=[['Scheduled · pickup '+o.slot,true],['Preparing · started '+o.prepStart+' ('+o.prep+' min)',['PREPARING','READY','COLLECTED'].includes(o.status)],['Ready for pickup',['READY','COLLECTED'].includes(o.status)],['Collected at counter',o.status=='COLLECTED']];
+ return steps.map(([t,on])=>`<div class="small" style="margin:5px 0;color:${on?'var(--ink)':'var(--mu)'}">${on?'●':'○'} ${t}</div>`).join('');}
+function puStudent(){const p=state.pu;const r=PU_RESTS.find(x=>x.id==p.rest);const o=p.order?p.orders.find(x=>x.id==p.order):null;
+ if(o){return `${puBanner()}<h3>Your pre-order · ${o.restName}</h3><div class="small">Order ${o.id} · pickup at <b>${o.slot}</b> · ₹${o.total}</div>
+  <div style="margin:10px 0">${puStatus(o)}</div>
+  ${o.status=='READY'||o.status=='COLLECTED'?`<div class="ocard" style="text-align:center;padding:14px"><b>${o.status=='READY'?'🔔 Ready for pickup · show this QR at the counter':'Collected ✓'}</b><div style="font-size:22px;font-weight:800;letter-spacing:3px;margin-top:6px">${o.qr}</div></div>`:`<div class="small" style="color:var(--mu)">You will get a ready notification here. The restaurant marks the order ready in its console.</div>`}
+  <button class="btn ghost" style="margin-top:10px" onclick="puNew()">Start a new pre-order</button>
+  <div class="small" style="margin-top:8px;color:var(--mu)">Simulated for demo · Proposed integration · no real restaurant POS connected.</div>`;}
+ return `${puBanner()}<h3>Schedule a pickup · skip the queue</h3>
  <div class="flex g8" style="margin-bottom:8px">${PU_RESTS.map(x=>`<span class="slot ${p.rest==x.id?'on':''}" onclick="puPick('${x.id}')">${x.name}</span>`).join('')}</div>
- <div class="small" style="color:var(--mu);margin-bottom:6px">${r.area}</div>
+ <div class="small" style="color:var(--mu);margin-bottom:6px">${r.area} · prep time ${r.prep} min</div>
  ${r.items.map((it,i)=>`<div class="row" style="cursor:pointer" onclick="puAdd(${i})"><span>${it[0]}</span><span>₹${it[1]} ${p.items[i]?'× '+p.items[i]:'+ add'}</span></div>`).join('')}
  <div style="margin:10px 0 4px"><b style="font-size:12px">Pickup time</b></div>
  <div class="flex g8" style="flex-wrap:wrap">${PU_SLOTS.map(s=>`<span class="slot ${p.slot==s?'on':''}" onclick="puSlot('${s}')">${s}</span>`).join('')}</div>
- <button class="btn" style="margin-top:12px" ${p.slot&&Object.values(p.items).some(Boolean)?'':'disabled'} onclick="puOrder()">Schedule pickup & pay</button>${note}`;}
+ ${p.slot?`<div class="small" style="margin-top:6px">Recommended prep start: <b>${puFmt(puMin(p.slot)-r.prep)}</b> (${r.prep} min before pickup)</div>`:''}
+ <button class="btn" style="margin-top:12px" ${p.slot&&Object.values(p.items).some(Boolean)?'':'disabled'} onclick="puOrder()">Schedule pickup & pay</button>
+ <div class="small" style="margin-top:8px;color:var(--mu)">Simulated for demo · Proposed integration · the current Food MCP place_food_order does not take a pickup slot.</div>`;}
+function puRest(){const p=state.pu;const act={SCHEDULED:['Start preparing','PREPARING'],PREPARING:['Mark ready','READY'],READY:['Collected · QR scanned','COLLECTED']};
+ const list=[...p.orders].sort((x,y)=>puMin(x.slot)-puMin(y.slot));
+ return `${puBanner()}<h3>Restaurant console · scheduled pickups</h3>
+ <div class="small" style="margin-bottom:8px">Upcoming orders for <b>${PU_RESTS[0].name}</b>. Recommended prep start = pickup time − prep duration.</div>
+ ${list.map(o=>`<div class="ticket" style="margin:6px 0"><div style="display:flex;justify-content:space-between;align-items:center"><b>${o.id} · ${o.who}</b><span class="badge ${o.status=='READY'?'gr':''}">${o.status}</span></div>
+   <div class="small" style="margin-top:4px">Pickup <b>${o.slot}</b> · prep ${o.prep} min · start prep at <b>${o.prepStart}</b></div>
+   <div class="small">${o.items.map(([n,q])=>q+'× '+n).join(', ')}</div>
+   ${act[o.status]?`<button class="btn ghost" style="margin-top:6px;padding:6px" onclick="puNext('${o.id}')">${act[o.status][0]}</button>`:`<div class="small" style="color:var(--gr)">Completed</div>`}</div>`).join('')}
+ <div class="small" style="margin-top:8px;color:var(--mu)">Simulated restaurant console · Proposed integration. No restaurant POS is connected; status changes are demo actions, not MCP calls.</div>`;}
+function puView(){const p=state.pu;
+ return `<div class="flex g8" style="margin-bottom:10px"><span class="slot ${p.mode=='student'?'on':''}" onclick="puMode('student')">Student app</span><span class="slot ${p.mode=='restaurant'?'on':''}" onclick="puMode('restaurant')">Restaurant console</span></div>`+(p.mode=='restaurant'?puRest():puStudent());}
 function go(t){state.tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));render();}
 function toast(s){const t=document.getElementById('toast');t.innerHTML=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 function meter(){const r=state.run;return `<div class="meter"><i style="width:${Math.min(100,r.filled/r.cap*100)}%"></i></div><div class="ticks"><span>0</span><span>10 · ₹15</span><span>20 · ₹9</span><span>30 · FREE</span></div>`;}
@@ -319,7 +338,7 @@ async function bookDine(){await mcp('dineout','create_cart',{restaurantId:state.
 function side(s){state.side=s;['Ops','Res','Rider'].forEach(k=>document.getElementById('p'+k).classList.toggle('on',k.toLowerCase()==s));renderSide();}
 function renderSide(){const r=state.run,el=document.getElementById('sideView');const opt=Math.round(r.filled/1);
  if(state.side=='ops')el.innerHTML=`<h2>Run control · Demo University</h2><div class="cap">Swiggy campus ops view — slots, fill and cost-to-serve, live.</div>
-  <div class="kpis"><div class="kpi"><div class="n">${Math.round(r.filled/r.cap*100)}%</div><div class="l">10:30 run fill</div></div><div class="kpi"><div class="n">${(r.filled/Math.ceil(r.filled/8)).toFixed(1)}</div><div class="l">drops per rider trip</div></div><div class="kpi"><div class="n">₹${Math.round(155/(r.filled/Math.ceil(r.filled/8)))}</div><div class="l">last-mile cost / order (solo ~₹57)</div></div><div class="kpi"><div class="n">₹${fee()}</div><div class="l">current student fee</div></div></div>
+  <div class="kpis"><div class="kpi"><div class="n">${Math.round(r.filled/r.cap*100)}%</div><div class="l">10:30 run fill</div></div><div class="kpi"><div class="n">${(r.filled/Math.ceil(r.filled/8)).toFixed(1)}</div><div class="l">drops per rider trip · ${r.filled} drops ÷ ${Math.ceil(r.filled/8)} trips</div></div><div class="kpi"><div class="n">₹${Math.round(155/(r.filled/Math.ceil(r.filled/8)))}</div><div class="l">rider payout per order (₹155 per trip ÷ drops per trip) · solo ~₹57</div></div><div class="kpi"><div class="n">₹${fee()}</div><div class="l">current student fee</div></div></div>
   <svg viewBox="0 0 600 170" style="width:100%"><text x="0" y="14" font-size="12" font-weight="700">Orders per slot · Hostels C & D (this week)</text>
    ${[['1:30P',14,30],['8:30P',27,30],['10:30P',r.filled,30],['12:30A',6,30]].map((d,i)=>`<rect x="${20+i*145}" y="${150-d[2]*4}" width="100" height="${d[2]*4}" rx="8" fill="#FFE4CC"/><rect x="${20+i*145}" y="${150-d[1]*4}" width="100" height="${d[1]*4}" rx="8" fill="${i==2?'#FC8019':'#FFB27A'}"/><text x="${70+i*145}" y="${144-d[1]*4}" font-size="12" text-anchor="middle" font-weight="800">${d[1]}/30</text><text x="${70+i*145}" y="166" font-size="11" text-anchor="middle">${d[0]}</text>`).join('')}</svg>
   <div class="hr"></div><h2 style="font-size:14px">Drop Points</h2>
@@ -330,9 +349,9 @@ function renderSide(){const r=state.run,el=document.getElementById('sideView');c
    <div class="small" style="margin-top:4px">${its.length?'Incl. Squad 214: '+its.map(c=>c.qty+'× '+c.name).join(', '):'Other squads: '+['6× Masala Maggi, 3× Oreo Shake','4× Paneer Roll, 3× Chicken Roll','5× Cold Coffee, 3× Sandwich'][i]}</div>
    <div class="small">Sealed, labelled per squad · insulated run bag #${i+1}</div></div>`}).join('')}
   <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><div class="n">+18%</div><div class="l">night orders (pilot target)</div></div><div class="kpi"><div class="n">1</div><div class="l">rider handoff per run</div></div><div class="kpi"><div class="n">30–40</div><div class="l">min prep window (pilot)</div></div></div>`;
- else el.innerHTML=`<h2>Rider · Run #CR-2230</h2><div class="cap">Delivery partner view — 3 pickups, one campus loop, ${r.filled} drops at one shelf.</div>
+ else el.innerHTML=`<h2>Rider · Run #CR-2230</h2><div class="cap">Run #CR-2230 totals: 3 restaurant pickups · ${Math.ceil(r.filled/8)} rider trips · ${r.filled} drops at one shelf. Trip count = drops ÷ 8, rounded up.</div>
   ${['Night Owl Kitchen · 11 bags','Tandoor Tales · 9 bags','Brew Bros Café · 10 bags','Hostel C Drop Point · scan OTPs / hand to Run Captain'].map((x,i)=>`<div class="step ${state.track>=2+ (i==3?2:0) && (i<3? state.track>=3:state.track>=5)?'done':''}"><div class="dot"></div><div><b>${i<3?'Pickup '+(i+1):'Drop'}</b><p>${x}</p></div></div>`).join('')}
-  <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><div class="n">₹155</div><div class="l">run payout for one ~45-min loop (est.)</div></div><div class="kpi"><div class="n">~2×</div><div class="l">drops per hour (est.)</div></div><div class="kpi"><div class="n">0 min</div><div class="l">gate wait</div></div></div>`;}
+  <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><div class="n">₹155</div><div class="l">payout per rider trip, ~45-min loop (est.)</div></div><div class="kpi"><div class="n">${(r.filled/Math.ceil(r.filled/8)).toFixed(1)}</div><div class="l">drops per trip (avg)</div></div><div class="kpi"><div class="n">0 min</div><div class="l">gate wait</div></div></div>`;}
 
 /* ---------------- BOOT ---------------- */
 function resetDemo(){state=fresh();document.getElementById('log').innerHTML='';used.clear();legend();go('runs');loadRests();}
