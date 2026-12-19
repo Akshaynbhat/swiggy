@@ -7,7 +7,7 @@ async def main():
         ctx=await b.new_context(viewport={'width':1500,'height':900},record_video_dir='vid_full',record_video_size={'width':1500,'height':900})
         pg=await ctx.new_page(); W=pg.wait_for_timeout
         async def tab(t): await pg.click(f'button[data-t={t}]'); await W(1500)
-        await pg.goto('file:///home/claude/ffc/proto/index.html'); await W(3000)
+        await pg.goto('file:///home/claude/swiggy/prototype/index.html'); await W(3000)
         # 1 Runs: join the 10:30 PM run
         await pg.click('text=Join this run with my squad'); await W(2500)
         # 2 Squad cart: quick orders, typed order, coupons if the cart qualifies
@@ -29,6 +29,14 @@ async def main():
         await pg.click('text=The Terrace Grill'); await W(1800)
         await pg.click('text=8:00 PM'); await W(900)
         await pg.click('text=Book table'); await W(3000)
+        # 5b Pickup: scheduled pre-order, then restaurant marks ready
+        await tab('pickup')
+        await pg.click('text=Burrito bowl'); await W(900)
+        await pg.click('text=Burrito bowl'); await W(900)
+        await pg.click('text=Nachos'); await W(900)
+        await pg.click('text=1:30 PM'); await W(900)
+        await pg.click('text=Schedule pickup & pay'); await W(3500)
+        await pg.click('text=Simulate: restaurant marks ready'); await W(3500)
         # 6 Partner views
         await tab('runs')
         await pg.click('#pOps'); await W(3000)
