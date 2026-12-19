@@ -1,0 +1,151 @@
+﻿Respondent_ID,College,Year,Living_Arrangement,Food_Order_Frequency,Average_Order_Value,Delivery_Fee_Problem,Cancelled_Due_To_Fees,Gate_Pickup_Experience,Group_Order_Frequency,Group_Payment_Difficulty,CampusRun_Interest,Acceptable_Run_Wait,Acceptable_Run_Fee,Scheduled_Pickup_Interest,Acceptable_Pickup_Wait,Dineout_Frequency,Main_Dineout_Problem
+R001,Christ University,2nd year,PG,Daily,₹100-150,Sometimes,No,Neutral,Never,Frequently,Probably,10 minutes,₹6-10,Interested,0-2 minutes,2-3 times/month,Coordinating group plans
+R002,BMS College,3rd year,Hostel,4-6 times/week,₹200-300,Rarely,"Yes, sometimes",Somewhat inconvenient,Sometimes,Sometimes,Not sure,15 minutes,₹6-10,Interested,3-5 minutes,2-3 times/month,Restaurant discovery
+R003,Other Bengaluru college,4th year,Other,2-3 times/week,₹150-200,Rarely,No,Convenient,Sometimes,Rarely,Definitely,15 minutes,₹6-10,Very interested,3-5 minutes,Weekly,Finding affordable places
+R004,BNMIT,1st year,Hostel,2-3 times/week,₹150-200,Rarely,No,Very inconvenient,Sometimes,Rarely,Definitely,20 minutes,₹6-10,Not interested,6-10 minutes,2-3 times/month,Finding affordable places
+R005,Christ University,2nd year,Hostel,4-6 times/week,₹100-150,Sometimes,No,Convenient,Sometimes,Rarely,Probably,Not willing to wait,₹6-10,Interested,3-5 minutes,Once/month,Finding affordable places
+R006,Christ University,4th year,PG,2-3 times/week,Above ₹300,Frequently,No,Neutral,Rarely,Sometimes,Definitely,30 minutes,₹6-10,Interested,3-5 minutes,Once/month,Finding affordable places
+R007,Other Bengaluru college,2nd year,Hostel,Once/week,₹150-200,Sometimes,"Yes, sometimes",Neutral,Often,Sometimes,Probably,Not willing to wait,₹11-15,Interested,3-5 minutes,2-3 times/month,No major problem
+R008,Christ University,4th year,PG,2-3 times/week,Below ₹100,Rarely,No,Neutral,Sometimes,Frequently,Probably,10 minutes,₹16-20,Not interested,6-10 minutes,2-3 times/month,Restaurant discovery
+R009,RV University,2nd year,Hostel,2-3 times/week,Below ₹100,Rarely,No,Very inconvenient,Sometimes,Rarely,Probably,More than 30 minutes,₹6-10,Very interested,3-5 minutes,Once/month,Finding affordable places
+R010,Christ University,1st year,PG,2-3 times/week,₹200-300,Sometimes,"Yes, sometimes",Very inconvenient,Often,Rarely,Probably,10 minutes,₹11-15,Very interested,0-2 minutes,Weekly,Finding affordable places
+R011,Other Bengaluru college,1st year,PG,4-6 times/week,Below ₹100,Never,No,Somewhat inconvenient,Rarely,Never,Definitely,10 minutes,₹6-10,Interested,3-5 minutes,Once/month,Coordinating group plans
+R012,BNMIT,4th year,Hostel,4-6 times/week,₹200-300,Sometimes,"Yes, sometimes",Somewhat inconvenient,Sometimes,Sometimes,Definitely,Not willing to wait,₹6-10,Not interested,3-5 minutes,Weekly,No major problem
+R013,Christ University,3rd year,With family,Once/week,Below ₹100,Sometimes,"Yes, sometimes",Neutral,Often,Sometimes,Definitely not,15 minutes,₹11-15,Interested,3-5 minutes,Never,No major problem
+R014,BNMIT,3rd year,PG,4-6 times/week,₹100-150,Frequently,No,Very inconvenient,Sometimes,Frequently,Probably,Not willing to wait,₹6-10,Very interested,3-5 minutes,Rarely,Restaurant discovery
+R015,RV University,2nd year,Hostel,Daily,₹200-300,Sometimes,No,Neutral,Sometimes,Rarely,Probably,Not willing to wait,₹6-10,Neutral,3-5 minutes,2-3 times/month,Coordinating group plans
+R016,RV University,3rd year,With family,Rarely,Below ₹100,Rarely,No,Somewhat inconvenient,Sometimes,Rarely,Definitely,20 minutes,₹0-5,Very interested,3-5 minutes,Once/month,Coordinating group plans
+R017,Other Bengaluru college,4th year,Other,2-3 times/week,Below ₹100,Rarely,"Yes, sometimes",Convenient,Never,Frequently,Definitely,15 minutes,₹6-10,Interested,3-5 minutes,Once/month,Finding affordable places
+R018,Other Bengaluru college,4th year,PG,4-6 times/week,₹200-300,Frequently,No,Convenient,Often,Sometimes,Definitely,Not willing to wait,₹0-5,Interested,6-10 minutes,Once/month,Restaurant discovery
+R019,BMS College,4th year,PG,Once/week,₹150-200,Frequently,"Yes, sometimes",Somewhat inconvenient,Never,Never,Probably not,More than 30 minutes,₹6-10,Very interested,0-2 minutes,Rarely,Splitting bills
+R020,Other Bengaluru college,1st year,PG,Rarely,₹100-150,Frequently,No,Very inconvenient,Sometimes,Sometimes,Probably not,30 minutes,₹6-10,Neutral,6-10 minutes,2-3 times/month,Restaurant discovery
+R021,BMS College,3rd year,With family,Once/week,₹100-150,Rarely,No,Neutral,Rarely,Sometimes,Definitely,15 minutes,₹6-10,Not interested,Above 10 minutes,2-3 times/month,Coordinating group plans
+R022,PES University,2nd year,With family,4-6 times/week,Below ₹100,Never,"Yes, sometimes",Convenient,Never,Frequently,Probably,20 minutes,₹11-15,Interested,Above 10 minutes,Weekly,Splitting bills
+R023,RV University,3rd year,PG,Daily,Above ₹300,Sometimes,No,Neutral,Rarely,Sometimes,Definitely,30 minutes,₹6-10,Interested,6-10 minutes,Once/month,Finding affordable places
+R024,RV University,2nd year,Hostel,2-3 times/week,₹150-200,Frequently,No,Somewhat inconvenient,Rarely,Sometimes,Probably,20 minutes,₹11-15,Interested,3-5 minutes,Rarely,Coordinating group plans
+R025,BNMIT,1st year,Hostel,4-6 times/week,₹100-150,Never,No,Very inconvenient,Often,Rarely,Not sure,20 minutes,₹11-15,Neutral,6-10 minutes,2-3 times/month,Restaurant discovery
+R026,PES University,1st year,Other,2-3 times/week,₹200-300,Sometimes,No,Convenient,Rarely,Sometimes,Probably,15 minutes,₹11-15,Not interested,6-10 minutes,Rarely,Splitting bills
+R027,Christ University,2nd year,Other,2-3 times/week,Below ₹100,Sometimes,No,Neutral,Rarely,Rarely,Definitely not,20 minutes,₹16-20,Not interested,3-5 minutes,Once/month,Coordinating group plans
+R028,PES University,1st year,Hostel,Once/week,₹100-150,Rarely,No,Somewhat inconvenient,Rarely,Sometimes,Definitely,20 minutes,₹11-15,Very interested,3-5 minutes,Rarely,Restaurant discovery
+R029,RV University,2nd year,PG,2-3 times/week,Below ₹100,Sometimes,No,Somewhat inconvenient,Often,Sometimes,Probably not,20 minutes,₹11-15,Not interested,6-10 minutes,2-3 times/month,Restaurant discovery
+R030,PES University,4th year,Hostel,Once/week,₹200-300,Sometimes,No,Neutral,Never,Sometimes,Probably,20 minutes,₹6-10,Neutral,6-10 minutes,Once/month,Splitting bills
+R031,BMS College,2nd year,PG,Rarely,₹150-200,Rarely,"Yes, frequently",Somewhat inconvenient,Rarely,Sometimes,Probably,20 minutes,₹6-10,Interested,6-10 minutes,2-3 times/month,No major problem
+R032,Christ University,4th year,Hostel,Daily,₹150-200,Never,"Yes, sometimes",Neutral,Rarely,Rarely,Not sure,Not willing to wait,₹0-5,Very interested,0-2 minutes,2-3 times/month,Coordinating group plans
+R033,PES University,1st year,PG,4-6 times/week,₹100-150,Sometimes,No,Neutral,Rarely,Sometimes,Probably,20 minutes,₹16-20,Interested,Above 10 minutes,2-3 times/month,No major problem
+R034,BMS College,1st year,PG,2-3 times/week,Below ₹100,Rarely,No,Neutral,Often,Never,Not sure,20 minutes,₹6-10,Interested,3-5 minutes,2-3 times/month,Splitting bills
+R035,BNMIT,2nd year,Other,2-3 times/week,₹200-300,Rarely,No,Convenient,Never,Sometimes,Not sure,20 minutes,₹6-10,Interested,6-10 minutes,2-3 times/month,Splitting bills
+R036,PES University,1st year,PG,Once/week,₹150-200,Rarely,"Yes, sometimes",Somewhat inconvenient,Sometimes,Sometimes,Probably,15 minutes,₹6-10,Interested,6-10 minutes,Once/month,Coordinating group plans
+R037,Other Bengaluru college,3rd year,PG,2-3 times/week,₹200-300,Rarely,No,Somewhat inconvenient,Rarely,Frequently,Definitely,30 minutes,₹6-10,Interested,3-5 minutes,Once/month,Finding affordable places
+R038,BNMIT,4th year,Hostel,2-3 times/week,₹100-150,Sometimes,No,Somewhat inconvenient,Rarely,Never,Not sure,15 minutes,₹11-15,Interested,3-5 minutes,Rarely,Coordinating group plans
+R039,RV University,1st year,Hostel,2-3 times/week,₹100-150,Rarely,"Yes, sometimes",Very inconvenient,Often,Sometimes,Probably not,30 minutes,₹11-15,Very interested,0-2 minutes,2-3 times/month,Finding affordable places
+R040,Christ University,1st year,Hostel,Rarely,₹100-150,Rarely,No,Very inconvenient,Sometimes,Frequently,Definitely,20 minutes,₹6-10,Not interested,0-2 minutes,Rarely,Coordinating group plans
+R041,BNMIT,1st year,PG,2-3 times/week,₹100-150,Rarely,No,Somewhat inconvenient,Sometimes,Rarely,Not sure,Not willing to wait,₹6-10,Very interested,6-10 minutes,2-3 times/month,Restaurant discovery
+R042,PES University,3rd year,Hostel,2-3 times/week,₹100-150,Frequently,"Yes, sometimes",Somewhat inconvenient,Rarely,Frequently,Definitely,15 minutes,₹11-15,Interested,6-10 minutes,2-3 times/month,Restaurant discovery
+R043,BNMIT,4th year,With family,Once/week,Below ₹100,Frequently,"Yes, sometimes",Convenient,Sometimes,Sometimes,Definitely,30 minutes,₹11-15,Not interested,3-5 minutes,Once/month,Restaurant discovery
+R044,RV University,1st year,PG,2-3 times/week,Below ₹100,Sometimes,No,Convenient,Sometimes,Frequently,Not sure,30 minutes,₹6-10,Neutral,0-2 minutes,Once/month,Finding affordable places
+R045,RV University,2nd year,PG,2-3 times/week,₹150-200,Frequently,"Yes, sometimes",Somewhat inconvenient,Rarely,Never,Probably,30 minutes,₹6-10,Not interested,6-10 minutes,Once/month,Finding affordable places
+R046,RV University,2nd year,Hostel,Once/week,₹200-300,Rarely,"Yes, frequently",Convenient,Sometimes,Frequently,Probably,30 minutes,₹6-10,Interested,0-2 minutes,2-3 times/month,Restaurant discovery
+R047,Other Bengaluru college,2nd year,PG,4-6 times/week,Above ₹300,Sometimes,"Yes, sometimes",Very inconvenient,Sometimes,Rarely,Definitely,Not willing to wait,₹16-20,Interested,0-2 minutes,Rarely,Finding affordable places
+R048,RV University,4th year,PG,2-3 times/week,₹150-200,Sometimes,No,Very inconvenient,Often,Rarely,Not sure,15 minutes,₹0-5,Neutral,6-10 minutes,2-3 times/month,Splitting bills
+R049,PES University,4th year,Hostel,4-6 times/week,₹150-200,Never,No,Very inconvenient,Sometimes,Sometimes,Probably,20 minutes,₹6-10,Interested,0-2 minutes,Once/month,Coordinating group plans
+R050,BNMIT,3rd year,Hostel,4-6 times/week,₹100-150,Never,"Yes, sometimes",Convenient,Rarely,Rarely,Definitely,Not willing to wait,₹0-5,Not interested,3-5 minutes,Weekly,Splitting bills
+R051,Other Bengaluru college,4th year,PG,Once/week,₹100-150,Rarely,"Yes, sometimes",Somewhat inconvenient,Never,Sometimes,Not sure,30 minutes,₹11-15,Not interested,6-10 minutes,2-3 times/month,Finding affordable places
+R052,RV University,3rd year,PG,2-3 times/week,₹150-200,Sometimes,No,Somewhat inconvenient,Often,Frequently,Definitely not,30 minutes,₹11-15,Very interested,0-2 minutes,2-3 times/month,Restaurant discovery
+R053,RV University,3rd year,Hostel,2-3 times/week,Below ₹100,Sometimes,No,Neutral,Often,Frequently,Probably not,30 minutes,₹6-10,Not interested,0-2 minutes,Once/month,Finding affordable places
+R054,BMS College,3rd year,With family,2-3 times/week,₹100-150,Sometimes,"Yes, frequently",Convenient,Never,Sometimes,Definitely not,30 minutes,₹6-10,Interested,Above 10 minutes,Rarely,Restaurant discovery
+R055,Christ University,4th year,PG,Rarely,₹100-150,Never,No,Somewhat inconvenient,Sometimes,Rarely,Not sure,10 minutes,₹6-10,Interested,Above 10 minutes,2-3 times/month,Splitting bills
+R056,RV University,3rd year,Hostel,4-6 times/week,₹100-150,Rarely,No,Neutral,Often,Frequently,Not sure,10 minutes,₹11-15,Very interested,3-5 minutes,2-3 times/month,No major problem
+R057,PES University,3rd year,Hostel,4-6 times/week,₹150-200,Never,No,Convenient,Rarely,Sometimes,Not sure,20 minutes,₹11-15,Neutral,3-5 minutes,Weekly,No major problem
+R058,RV University,1st year,Hostel,2-3 times/week,₹150-200,Sometimes,No,Somewhat inconvenient,Often,Sometimes,Probably,15 minutes,₹6-10,Neutral,3-5 minutes,2-3 times/month,Coordinating group plans
+R059,BNMIT,1st year,Hostel,Daily,₹200-300,Sometimes,No,Somewhat inconvenient,Often,Never,Probably not,20 minutes,₹6-10,Very interested,Above 10 minutes,2-3 times/month,Finding affordable places
+R060,PES University,2nd year,PG,2-3 times/week,₹100-150,Never,No,Somewhat inconvenient,Sometimes,Rarely,Probably not,30 minutes,₹11-15,Neutral,Above 10 minutes,2-3 times/month,Coordinating group plans
+R061,BNMIT,1st year,Other,Once/week,Below ₹100,Rarely,No,Convenient,Sometimes,Sometimes,Definitely,15 minutes,₹11-15,Interested,6-10 minutes,Once/month,Coordinating group plans
+R062,Christ University,2nd year,Hostel,Rarely,₹200-300,Sometimes,No,Somewhat inconvenient,Sometimes,Never,Definitely,30 minutes,₹11-15,Interested,3-5 minutes,Never,No major problem
+R063,BNMIT,2nd year,Hostel,2-3 times/week,Below ₹100,Frequently,No,Somewhat inconvenient,Sometimes,Sometimes,Definitely,30 minutes,₹6-10,Neutral,3-5 minutes,Rarely,Coordinating group plans
+R064,RV University,3rd year,Hostel,2-3 times/week,₹150-200,Never,No,Somewhat inconvenient,Sometimes,Frequently,Definitely not,30 minutes,₹6-10,Very interested,6-10 minutes,Once/month,Splitting bills
+R065,PES University,2nd year,Hostel,4-6 times/week,₹150-200,Sometimes,"Yes, sometimes",Convenient,Sometimes,Sometimes,Not sure,10 minutes,₹11-15,Not interested,6-10 minutes,Rarely,Splitting bills
+R066,RV University,4th year,With family,2-3 times/week,₹200-300,Sometimes,No,Neutral,Sometimes,Sometimes,Definitely not,30 minutes,₹6-10,Very interested,0-2 minutes,Once/month,Splitting bills
+R067,Other Bengaluru college,2nd year,PG,2-3 times/week,₹150-200,Sometimes,"Yes, sometimes",Somewhat inconvenient,Rarely,Never,Probably not,30 minutes,₹16-20,Neutral,3-5 minutes,Once/month,Finding affordable places
+R068,BNMIT,1st year,With family,2-3 times/week,₹150-200,Frequently,"Yes, sometimes",Somewhat inconvenient,Sometimes,Rarely,Not sure,30 minutes,₹11-15,Interested,3-5 minutes,Once/month,Coordinating group plans
+R069,Other Bengaluru college,2nd year,PG,4-6 times/week,₹100-150,Frequently,No,Somewhat inconvenient,Sometimes,Frequently,Not sure,10 minutes,₹11-15,Very interested,3-5 minutes,2-3 times/month,Finding affordable places
+R070,Other Bengaluru college,3rd year,With family,2-3 times/week,₹200-300,Frequently,No,Very inconvenient,Often,Sometimes,Probably,30 minutes,₹6-10,Very interested,3-5 minutes,2-3 times/month,Restaurant discovery
+R071,Other Bengaluru college,1st year,PG,2-3 times/week,Below ₹100,Sometimes,No,Very inconvenient,Sometimes,Sometimes,Definitely,15 minutes,₹6-10,Very interested,6-10 minutes,2-3 times/month,Finding affordable places
+R072,PES University,4th year,PG,2-3 times/week,₹100-150,Sometimes,No,Somewhat inconvenient,Sometimes,Frequently,Probably,20 minutes,₹6-10,Neutral,3-5 minutes,Once/month,No major problem
+R073,Christ University,1st year,PG,Once/week,Above ₹300,Frequently,No,Somewhat inconvenient,Sometimes,Rarely,Probably,20 minutes,₹6-10,Interested,0-2 minutes,Once/month,Restaurant discovery
+R074,Christ University,2nd year,With family,2-3 times/week,Above ₹300,Rarely,"Yes, sometimes",Somewhat inconvenient,Sometimes,Sometimes,Definitely,30 minutes,₹0-5,Not interested,3-5 minutes,Once/month,Coordinating group plans
+R075,BNMIT,2nd year,With family,2-3 times/week,₹150-200,Rarely,No,Convenient,Often,Frequently,Probably,20 minutes,₹6-10,Very interested,3-5 minutes,2-3 times/month,Finding affordable places
+R076,BNMIT,2nd year,Hostel,2-3 times/week,Above ₹300,Frequently,No,Somewhat inconvenient,Sometimes,Never,Not sure,10 minutes,₹16-20,Interested,0-2 minutes,Once/month,Coordinating group plans
+R077,BNMIT,3rd year,With family,Once/week,Above ₹300,Frequently,No,Very inconvenient,Rarely,Never,Probably,30 minutes,₹6-10,Not interested,3-5 minutes,Rarely,Coordinating group plans
+R078,BMS College,1st year,PG,Daily,Below ₹100,Rarely,"Yes, sometimes",Neutral,Rarely,Never,Probably not,20 minutes,₹6-10,Very interested,3-5 minutes,Never,Coordinating group plans
+R079,PES University,2nd year,PG,Daily,₹150-200,Rarely,"Yes, sometimes",Very inconvenient,Rarely,Never,Definitely not,Not willing to wait,₹0-5,Neutral,3-5 minutes,Weekly,Finding affordable places
+R080,PES University,4th year,With family,4-6 times/week,Above ₹300,Frequently,"Yes, sometimes",Convenient,Sometimes,Rarely,Not sure,20 minutes,₹11-15,Not interested,3-5 minutes,Once/month,Restaurant discovery
+R081,PES University,2nd year,With family,Once/week,Below ₹100,Sometimes,No,Convenient,Often,Sometimes,Probably,30 minutes,₹6-10,Interested,3-5 minutes,Rarely,Finding affordable places
+R082,Christ University,4th year,With family,Rarely,₹100-150,Sometimes,"Yes, sometimes",Neutral,Never,Never,Not sure,15 minutes,₹6-10,Neutral,6-10 minutes,Once/month,Restaurant discovery
+R083,RV University,1st year,Hostel,Once/week,₹100-150,Never,"Yes, sometimes",Somewhat inconvenient,Never,Sometimes,Probably,20 minutes,₹0-5,Very interested,3-5 minutes,2-3 times/month,No major problem
+R084,PES University,3rd year,Hostel,Daily,₹150-200,Sometimes,"Yes, sometimes",Very inconvenient,Never,Sometimes,Not sure,30 minutes,₹6-10,Neutral,Above 10 minutes,Weekly,Finding affordable places
+R085,PES University,2nd year,PG,2-3 times/week,Below ₹100,Sometimes,"Yes, sometimes",Very inconvenient,Sometimes,Never,Probably,15 minutes,₹16-20,Interested,0-2 minutes,Once/month,Finding affordable places
+R086,RV University,2nd year,Hostel,2-3 times/week,₹150-200,Frequently,No,Somewhat inconvenient,Sometimes,Never,Probably,30 minutes,₹6-10,Very interested,6-10 minutes,Weekly,Finding affordable places
+R087,Other Bengaluru college,1st year,Hostel,Once/week,₹100-150,Rarely,No,Neutral,Rarely,Sometimes,Definitely,20 minutes,₹11-15,Very interested,6-10 minutes,Once/month,Coordinating group plans
+R088,BNMIT,4th year,Hostel,2-3 times/week,Above ₹300,Frequently,"Yes, sometimes",Neutral,Never,Sometimes,Probably,20 minutes,₹11-15,Interested,0-2 minutes,Once/month,Finding affordable places
+R089,Christ University,4th year,Hostel,4-6 times/week,₹100-150,Never,No,Convenient,Sometimes,Never,Probably,20 minutes,₹16-20,Interested,6-10 minutes,Once/month,Restaurant discovery
+R090,BNMIT,1st year,Hostel,4-6 times/week,Below ₹100,Sometimes,"Yes, sometimes",Somewhat inconvenient,Rarely,Sometimes,Probably,20 minutes,₹11-15,Not interested,3-5 minutes,Once/month,Coordinating group plans
+R091,Other Bengaluru college,2nd year,PG,2-3 times/week,₹200-300,Rarely,No,Very inconvenient,Sometimes,Never,Definitely,10 minutes,₹11-15,Interested,3-5 minutes,Once/month,Coordinating group plans
+R092,PES University,4th year,Hostel,2-3 times/week,Below ₹100,Frequently,"Yes, sometimes",Somewhat inconvenient,Sometimes,Never,Definitely,15 minutes,₹6-10,Not interested,0-2 minutes,Rarely,Splitting bills
+R093,RV University,4th year,Hostel,Rarely,₹150-200,Frequently,No,Somewhat inconvenient,Never,Sometimes,Definitely,30 minutes,₹11-15,Interested,3-5 minutes,Weekly,Coordinating group plans
+R094,BNMIT,1st year,PG,Rarely,₹150-200,Rarely,No,Very inconvenient,Often,Frequently,Not sure,10 minutes,₹6-10,Interested,6-10 minutes,Once/month,Coordinating group plans
+R095,PES University,2nd year,Hostel,2-3 times/week,₹100-150,Sometimes,No,Somewhat inconvenient,Often,Sometimes,Definitely,20 minutes,₹6-10,Very interested,6-10 minutes,Once/month,Coordinating group plans
+R096,RV University,3rd year,With family,Daily,Below ₹100,Frequently,"Yes, sometimes",Neutral,Rarely,Sometimes,Probably not,More than 30 minutes,₹11-15,Interested,3-5 minutes,Once/month,Restaurant discovery
+R097,PES University,3rd year,Hostel,2-3 times/week,₹150-200,Sometimes,"Yes, sometimes",Neutral,Never,Sometimes,Probably not,10 minutes,₹11-15,Very interested,Above 10 minutes,Rarely,Finding affordable places
+R098,Christ University,1st year,Hostel,2-3 times/week,₹150-200,Rarely,"Yes, sometimes",Convenient,Sometimes,Never,Not sure,15 minutes,₹0-5,Very interested,3-5 minutes,Once/month,Finding affordable places
+R099,BMS College,1st year,With family,4-6 times/week,Above ₹300,Sometimes,"Yes, sometimes",Convenient,Sometimes,Frequently,Definitely,15 minutes,₹6-10,Very interested,0-2 minutes,Rarely,Splitting bills
+R100,RV University,1st year,With family,4-6 times/week,₹100-150,Sometimes,"Yes, sometimes",Convenient,Sometimes,Rarely,Probably,20 minutes,₹0-5,Not interested,3-5 minutes,Never,Finding affordable places
+R101,RV University,1st year,Hostel,2-3 times/week,₹200-300,Rarely,"Yes, sometimes",Very inconvenient,Often,Frequently,Probably,20 minutes,₹6-10,Very interested,0-2 minutes,Once/month,Finding affordable places
+R102,BNMIT,1st year,PG,Once/week,₹100-150,Never,No,Very inconvenient,Never,Sometimes,Not sure,20 minutes,₹16-20,Neutral,0-2 minutes,Once/month,Coordinating group plans
+R103,Christ University,2nd year,PG,Once/week,₹150-200,Frequently,No,Very inconvenient,Never,Sometimes,Probably,30 minutes,₹11-15,Interested,3-5 minutes,Once/month,Finding affordable places
+R104,Christ University,2nd year,With family,2-3 times/week,₹150-200,Never,No,Convenient,Rarely,Rarely,Definitely,20 minutes,₹16-20,Neutral,6-10 minutes,Once/month,Splitting bills
+R105,BMS College,4th year,PG,Once/week,₹200-300,Sometimes,No,Somewhat inconvenient,Sometimes,Rarely,Definitely,20 minutes,₹6-10,Interested,3-5 minutes,Once/month,Coordinating group plans
+R106,Other Bengaluru college,2nd year,PG,Daily,Below ₹100,Sometimes,"Yes, sometimes",Neutral,Sometimes,Sometimes,Definitely,Not willing to wait,₹6-10,Interested,6-10 minutes,Once/month,Coordinating group plans
+R107,Christ University,3rd year,PG,Rarely,₹100-150,Sometimes,No,Convenient,Rarely,Rarely,Not sure,20 minutes,₹6-10,Interested,Above 10 minutes,Once/month,Finding affordable places
+R108,Other Bengaluru college,2nd year,Hostel,Rarely,₹200-300,Never,No,Somewhat inconvenient,Sometimes,Rarely,Probably,20 minutes,₹6-10,Interested,3-5 minutes,Once/month,No major problem
+R109,Other Bengaluru college,4th year,Hostel,Once/week,₹100-150,Frequently,No,Somewhat inconvenient,Often,Frequently,Probably,20 minutes,₹11-15,Very interested,Above 10 minutes,Never,Restaurant discovery
+R110,PES University,4th year,With family,2-3 times/week,₹100-150,Never,"Yes, sometimes",Convenient,Never,Frequently,Probably,20 minutes,₹11-15,Not interested,Above 10 minutes,2-3 times/month,Splitting bills
+R111,PES University,4th year,Hostel,Once/week,₹200-300,Frequently,No,Convenient,Sometimes,Frequently,Probably,30 minutes,₹16-20,Interested,3-5 minutes,Once/month,Coordinating group plans
+R112,Christ University,2nd year,PG,4-6 times/week,Below ₹100,Frequently,No,Somewhat inconvenient,Often,Rarely,Not sure,20 minutes,₹11-15,Very interested,6-10 minutes,Rarely,Splitting bills
+R113,Other Bengaluru college,1st year,Hostel,Daily,Above ₹300,Sometimes,No,Very inconvenient,Sometimes,Sometimes,Probably,20 minutes,₹6-10,Interested,3-5 minutes,2-3 times/month,Finding affordable places
+R114,BMS College,3rd year,Hostel,2-3 times/week,₹150-200,Never,No,Somewhat inconvenient,Often,Never,Probably,30 minutes,₹6-10,Very interested,0-2 minutes,Once/month,Coordinating group plans
+R115,PES University,3rd year,With family,Once/week,₹200-300,Rarely,No,Convenient,Sometimes,Never,Probably,20 minutes,₹6-10,Not interested,0-2 minutes,Rarely,No major problem
+R116,Other Bengaluru college,1st year,Hostel,4-6 times/week,₹150-200,Frequently,"Yes, sometimes",Somewhat inconvenient,Often,Rarely,Not sure,20 minutes,₹6-10,Interested,0-2 minutes,Once/month,Splitting bills
+R117,Other Bengaluru college,3rd year,Hostel,Daily,₹100-150,Frequently,No,Neutral,Sometimes,Frequently,Probably not,Not willing to wait,₹6-10,Interested,0-2 minutes,2-3 times/month,Coordinating group plans
+R118,PES University,4th year,Hostel,Rarely,₹100-150,Rarely,No,Somewhat inconvenient,Rarely,Rarely,Probably,30 minutes,₹6-10,Very interested,3-5 minutes,Once/month,Splitting bills
+R119,BNMIT,1st year,With family,Rarely,₹100-150,Rarely,No,Neutral,Often,Sometimes,Definitely,15 minutes,₹11-15,Neutral,0-2 minutes,Once/month,Coordinating group plans
+R120,Christ University,2nd year,Hostel,2-3 times/week,₹100-150,Rarely,No,Somewhat inconvenient,Often,Sometimes,Probably,30 minutes,₹11-15,Very interested,Above 10 minutes,2-3 times/month,No major problem
+R121,RV University,4th year,PG,2-3 times/week,₹100-150,Sometimes,"Yes, sometimes",Neutral,Often,Sometimes,Definitely,Not willing to wait,₹11-15,Not interested,3-5 minutes,Once/month,Finding affordable places
+R122,Christ University,3rd year,PG,Once/week,₹100-150,Sometimes,"Yes, sometimes",Somewhat inconvenient,Rarely,Sometimes,Not sure,20 minutes,₹11-15,Neutral,Above 10 minutes,Once/month,No major problem
+R123,Other Bengaluru college,3rd year,Hostel,4-6 times/week,₹100-150,Frequently,No,Somewhat inconvenient,Sometimes,Never,Definitely,20 minutes,₹6-10,Very interested,0-2 minutes,Rarely,Coordinating group plans
+R124,RV University,2nd year,PG,Once/week,₹100-150,Never,"Yes, frequently",Convenient,Never,Frequently,Definitely not,20 minutes,₹6-10,Neutral,3-5 minutes,Rarely,Coordinating group plans
+R125,RV University,3rd year,PG,2-3 times/week,₹100-150,Sometimes,No,Very inconvenient,Never,Sometimes,Not sure,Not willing to wait,₹6-10,Interested,3-5 minutes,2-3 times/month,Restaurant discovery
+R126,Other Bengaluru college,3rd year,PG,Once/week,₹100-150,Frequently,"Yes, sometimes",Somewhat inconvenient,Often,Rarely,Probably not,20 minutes,₹11-15,Interested,6-10 minutes,Once/month,Finding affordable places
+R127,Other Bengaluru college,1st year,Hostel,Once/week,₹150-200,Never,No,Neutral,Often,Frequently,Not sure,Not willing to wait,₹11-15,Neutral,3-5 minutes,Rarely,Finding affordable places
+R128,Other Bengaluru college,3rd year,Hostel,2-3 times/week,Below ₹100,Rarely,No,Convenient,Rarely,Frequently,Probably,20 minutes,₹0-5,Neutral,3-5 minutes,2-3 times/month,Coordinating group plans
+R129,Other Bengaluru college,4th year,With family,Rarely,Below ₹100,Frequently,"Yes, sometimes",Somewhat inconvenient,Sometimes,Never,Probably,20 minutes,₹6-10,Interested,3-5 minutes,Never,Finding affordable places
+R130,Christ University,4th year,Hostel,Rarely,₹150-200,Frequently,No,Somewhat inconvenient,Sometimes,Rarely,Not sure,10 minutes,₹11-15,Neutral,3-5 minutes,Never,No major problem
+R131,Other Bengaluru college,4th year,Hostel,Rarely,₹150-200,Sometimes,"Yes, sometimes",Convenient,Rarely,Sometimes,Probably,30 minutes,₹0-5,Not interested,0-2 minutes,2-3 times/month,Restaurant discovery
+R132,PES University,4th year,With family,4-6 times/week,₹150-200,Sometimes,No,Convenient,Sometimes,Sometimes,Not sure,30 minutes,₹11-15,Very interested,6-10 minutes,2-3 times/month,Restaurant discovery
+R133,Christ University,2nd year,Hostel,Once/week,Above ₹300,Sometimes,No,Very inconvenient,Sometimes,Never,Probably,20 minutes,₹16-20,Interested,6-10 minutes,Once/month,Restaurant discovery
+R134,Christ University,3rd year,Hostel,Daily,₹100-150,Sometimes,No,Very inconvenient,Sometimes,Sometimes,Definitely,Not willing to wait,₹6-10,Neutral,0-2 minutes,Weekly,Finding affordable places
+R135,BMS College,1st year,Hostel,Daily,₹100-150,Frequently,No,Somewhat inconvenient,Sometimes,Sometimes,Probably,10 minutes,₹16-20,Not interested,Above 10 minutes,Once/month,Restaurant discovery
+R136,BMS College,2nd year,Hostel,4-6 times/week,Below ₹100,Frequently,"Yes, sometimes",Somewhat inconvenient,Rarely,Sometimes,Probably not,30 minutes,₹6-10,Neutral,3-5 minutes,2-3 times/month,Restaurant discovery
+R137,Other Bengaluru college,3rd year,PG,Once/week,₹100-150,Sometimes,No,Convenient,Never,Frequently,Probably,Not willing to wait,₹6-10,Interested,Above 10 minutes,Never,Finding affordable places
+R138,RV University,4th year,Other,Once/week,₹100-150,Sometimes,No,Neutral,Never,Sometimes,Definitely not,15 minutes,₹11-15,Very interested,6-10 minutes,Rarely,Finding affordable places
+R139,Other Bengaluru college,2nd year,Hostel,Once/week,₹200-300,Rarely,"Yes, sometimes",Somewhat inconvenient,Sometimes,Sometimes,Probably,20 minutes,₹6-10,Interested,3-5 minutes,Once/month,No major problem
+R140,RV University,4th year,Hostel,Rarely,₹150-200,Rarely,No,Convenient,Often,Sometimes,Not sure,15 minutes,₹6-10,Interested,3-5 minutes,Once/month,No major problem
+R141,BMS College,4th year,Hostel,Daily,₹100-150,Sometimes,No,Somewhat inconvenient,Sometimes,Sometimes,Probably,30 minutes,₹6-10,Interested,3-5 minutes,Weekly,Restaurant discovery
+R142,RV University,3rd year,Hostel,Once/week,₹200-300,Sometimes,"Yes, sometimes",Neutral,Sometimes,Sometimes,Definitely,30 minutes,₹6-10,Very interested,0-2 minutes,Once/month,Restaurant discovery
+R143,PES University,2nd year,PG,4-6 times/week,Above ₹300,Sometimes,"Yes, sometimes",Very inconvenient,Sometimes,Never,Definitely,20 minutes,₹0-5,Neutral,3-5 minutes,Weekly,Coordinating group plans
+R144,RV University,3rd year,Hostel,Daily,₹100-150,Sometimes,No,Neutral,Sometimes,Never,Probably,20 minutes,₹0-5,Very interested,6-10 minutes,Once/month,No major problem
+R145,Christ University,2nd year,PG,2-3 times/week,₹100-150,Rarely,No,Convenient,Rarely,Sometimes,Not sure,10 minutes,₹0-5,Very interested,3-5 minutes,2-3 times/month,Coordinating group plans
+R146,BMS College,1st year,PG,2-3 times/week,₹100-150,Sometimes,No,Convenient,Never,Sometimes,Definitely,15 minutes,₹0-5,Not interested,3-5 minutes,Rarely,No major problem
+R147,BMS College,3rd year,With family,Rarely,₹150-200,Sometimes,No,Neutral,Rarely,Sometimes,Definitely,10 minutes,₹11-15,Interested,3-5 minutes,Once/month,Restaurant discovery
+R148,PES University,2nd year,With family,2-3 times/week,₹150-200,Sometimes,"Yes, sometimes",Convenient,Never,Rarely,Not sure,30 minutes,₹6-10,Very interested,3-5 minutes,Once/month,Coordinating group plans
+R149,PES University,4th year,Other,2-3 times/week,₹100-150,Rarely,No,Convenient,Rarely,Sometimes,Not sure,20 minutes,₹6-10,Neutral,3-5 minutes,2-3 times/month,Restaurant discovery
+R150,BNMIT,4th year,With family,2-3 times/week,₹150-200,Sometimes,"Yes, sometimes",Convenient,Sometimes,Rarely,Definitely not,20 minutes,₹16-20,Neutral,0-2 minutes,Rarely,Finding affordable places
